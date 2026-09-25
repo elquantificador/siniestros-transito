@@ -1,17 +1,39 @@
 # Una mirada integral a los siniestros de tránsito en Ecuador
 
-Materiales recuperados para el artículo de El Quantificador de Carolina Espinosa Espinoza.
+Este repositorio organiza la reproducción del artículo de Carolina Espinosa
+Espinoza sobre siniestros de tránsito en Ecuador. Mantiene intactos los
+materiales recuperados y separa los insumos, el análisis, las salidas y el
+artículo actualizado.
 
-## Archivos
+## Estructura
 
-- [Borrador del artículo](article/Accidentes-de-transito.docx): documento Word recuperado de la carpeta de artículos de Carolina en Google Drive.
-- [Referencias visuales del 5 de enero de 2024](figures/reference/): gráficos preliminares compartidos durante la conversación sobre el artículo. Muestran siniestros y personas fallecidas por año hasta octubre de 2023, una tasa provincial de fallecidos de los últimos 15 años y tipos de transporte. Son referencias de trabajo; no hay evidencia de que sean las figuras finales.
-- [Exportaciones de revisión del 21 de febrero de 2024](figures/review-exports/): capturas de tablas con la tasa provincial de fallecidos de 2023 y el promedio de los últimos 10 años. Son exportaciones de revisión, no gráficos finales listos para publicar.
+```text
+article/                 Borrador recuperado de Carolina Espinosa Espinoza
+figures/                 Gráficos recuperados para consulta editorial
+data/raw/                Descargas oficiales sin modificar
+data/intermediate/       Bases preparadas durante el análisis
+scripts/                 Código reproducible del análisis
+output/figures/          Figuras generadas por el código
+output/tables/           Tablas generadas por el código
+report/report.qmd        Artículo actualizado en Quarto
+```
 
-## Estado del material recuperado
+## Material recuperado
 
-En Slack, Carolina comentó avances del artículo el 21 de enero y ediciones para revisión el 7 de febrero. El 21 de febrero compartió las dos tablas provinciales incluidas aquí. El 5 de enero había compartido los gráficos preliminares de referencia.
+- [Borrador del artículo](article/Accidentes-de-transito.docx): documento Word
+  recuperado de la carpeta de artículos de Carolina en Google Drive.
+- [Referencias visuales del 5 de enero de 2024](figures/reference/): gráficos
+  preliminares compartidos durante la conversación sobre el artículo.
+- [Exportaciones de revisión del 21 de febrero de 2024](figures/review-exports/):
+  capturas de tablas provinciales compartidas durante la revisión editorial.
 
-No se encontró el código de análisis ni la base de datos usada para producir estos materiales en el repositorio, Slack o la carpeta de Google Drive revisados. El archivo Script1.R encontrado en Descargas corresponde a un análisis distinto sobre embarazo y nacimientos, por lo que no se incluye. También se excluyó una hoja de cálculo de contactos que no contiene datos de siniestros.
+El borrador y los gráficos se conservaron tal como fueron recuperados. No se
+corrigieron ni validaron sus cifras.
 
-El borrador y los gráficos se conservaron tal como fueron recuperados. No se corrigieron ni validaron sus cifras.
+## Estado actual
+
+La estructura ya está lista para reconstruir el análisis. Aún no hay datos
+oficiales descargados, código analítico ni resultados actualizados; por eso las
+cifras y los gráficos recuperados no se consideran validados. Las futuras
+descargas oficiales vivirán en `data/raw/`, mientras que el código dejará sus
+productos reproducibles en `output/`.

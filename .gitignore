@@ -1,0 +1,14 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Insumos descargados desde fuentes oficiales; se documentan, pero no se versionan.
+/data/raw/*
+!/data/raw/.gitkeep
+
+# Archivos intermedios y productos de renderizado reproducibles.
+/data/intermediate/*
+!/data/intermediate/.gitkeep
+/report/_freeze/
+/report/*.html
