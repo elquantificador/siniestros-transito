@@ -11,6 +11,7 @@ artículo actualizado.
 article/                 Borrador recuperado en Word y una copia editable en Markdown
 figures/                 Gráficos recuperados para consulta editorial
 data/raw/                Descargas oficiales sin modificar
+data/sources/            Inventario de fuentes y sus enlaces oficiales
 data/intermediate/       Bases preparadas durante el análisis
 scripts/                 Código reproducible del análisis
 output/figures/          Figuras generadas por el código
