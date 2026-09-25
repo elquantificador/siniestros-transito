@@ -8,20 +8,22 @@ artículo actualizado.
 ## Estructura
 
 ```text
-article/                 Borrador recuperado de Carolina Espinosa Espinoza
+article/                 Borrador recuperado en Word y una copia editable en Markdown
 figures/                 Gráficos recuperados para consulta editorial
 data/raw/                Descargas oficiales sin modificar
 data/intermediate/       Bases preparadas durante el análisis
 scripts/                 Código reproducible del análisis
 output/figures/          Figuras generadas por el código
 output/tables/           Tablas generadas por el código
-report/report.qmd        Artículo actualizado en Quarto
+report/report.Rmd        Reporte de trabajo en R Markdown que incorpora el borrador
 ```
 
 ## Material recuperado
 
-- [Borrador del artículo](article/Accidentes-de-transito.docx): documento Word
-  recuperado de la carpeta de artículos de Carolina en Google Drive.
+- [Borrador en Word](article/Accidentes-de-transito.docx): documento recuperado
+  de la carpeta de artículos de Carolina en Google Drive, preservado sin cambios.
+- [Borrador en Markdown](article/Accidentes-de-transito.md): transcripción
+  editable del Word, con las cinco imágenes originales en `article/media/`.
 - [Referencias visuales del 5 de enero de 2024](figures/reference/): gráficos
   preliminares compartidos durante la conversación sobre el artículo.
 - [Exportaciones de revisión del 21 de febrero de 2024](figures/review-exports/):

@@ -1,0 +1,16 @@
+---
+title: "Una mirada integral a los siniestros de tránsito en Ecuador"
+author: "Carolina Espinosa Espinoza"
+date: "2024-01"
+output:
+  html_document:
+    toc: false
+knitr:
+  opts_chunk:
+    echo: false
+    warning: false
+    message: false
+---
+
+```{r articulo_recuperado, child="../article/Accidentes-de-transito.md"}
+```
