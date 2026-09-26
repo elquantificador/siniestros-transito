@@ -36,8 +36,7 @@ theme_article <-
   theme_minimal(base_size = 14, base_family = "serif") +
   theme(
     legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    plot.caption = element_text(hjust = 0)
+    panel.grid.minor = element_blank()
   )
 
 # 1. Read inputs ----
@@ -261,11 +260,8 @@ figura_totales_nacionales <-
     )
   ) +
   labs(
-    title = "Siniestros de tr\u00e1nsito, fallecidos y lesionados",
-    subtitle = "Ecuador, 2016\u20132025",
     x = NULL,
-    y = "N\u00famero de casos",
-    caption = "Fuente: INEC, tabulado provincial 11."
+    y = "N\u00famero de casos"
   ) +
   theme_article +
   theme(
@@ -289,14 +285,8 @@ figura_tasas_provinciales <-
     )
   ) +
   labs(
-    title = "Tasa promedio anual de fallecidos por siniestros de tr\u00e1nsito",
-    subtitle = "Por provincia, Ecuador, 2016\u20132025",
     x = "Fallecidos por cada 100.000 habitantes",
-    y = NULL,
-    caption = str_c(
-      "Fuente: INEC, tabulado provincial 11 y proyecciones de poblaci\u00f3n, ",
-      "revisi\u00f3n 2024."
-    )
+    y = NULL
   ) +
   theme_article +
   theme(panel.grid.major.y = element_blank())
@@ -318,11 +308,8 @@ figura_causas_2025 <-
   geom_col(fill = "#EE9B00") +
   scale_x_continuous(labels = label_comma(big.mark = ".", decimal.mark = ",")) +
   labs(
-    title = "Siniestros de tr\u00e1nsito seg\u00fan causa registrada",
-    subtitle = "Ecuador, 2025",
     x = "N\u00famero de siniestros",
-    y = NULL,
-    caption = "Fuente: INEC, microdatos abiertos. Dato provisional."
+    y = NULL
   ) +
   theme_article +
   theme(panel.grid.major.y = element_blank())
@@ -332,11 +319,8 @@ figura_dias_2025 <-
   geom_col(fill = "#005F73") +
   scale_y_continuous(labels = label_comma(big.mark = ".", decimal.mark = ",")) +
   labs(
-    title = "Siniestros de tr\u00e1nsito seg\u00fan d\u00eda de la semana",
-    subtitle = "Ecuador, 2025",
     x = NULL,
-    y = "N\u00famero de siniestros",
-    caption = "Fuente: INEC, microdatos abiertos. Dato provisional."
+    y = "N\u00famero de siniestros"
   ) +
   theme_article
 
@@ -375,15 +359,9 @@ figura_zona_clase_2025 <-
     labels = label_percent(accuracy = 1, suffix = " %")
   ) +
   labs(
-    title = "Siniestros de tr\u00e1nsito por zona y clase",
-    subtitle = str_c(
-      "Participaci\u00f3n de cada clase en los siniestros de su zona, ",
-      "Ecuador, 2025"
-    ),
     x = "Zona",
     y = "Clase de siniestro",
-    fill = "Participaci\u00f3n en la zona",
-    caption = "Fuente: INEC, microdatos abiertos. Dato provisional."
+    fill = "Participaci\u00f3n en la zona"
   ) +
   theme_article +
   theme(
