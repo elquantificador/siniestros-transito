@@ -38,7 +38,7 @@ Los dos primeros scripts descargan y preparan los archivos. El tercero crea
 las tablas y figuras usadas en esta reproducción. Los datos de 2024 y 2025 son
 provisionales según la publicación de INEC.
 
-```{r articulo_actualizado, child="../article/articulo_actualizado.Rmd"}
+```{r articulo_actualizado, child="articulo_actualizado.Rmd"}
 ```
 
 ## Anexo: totales nacionales
@@ -74,5 +74,5 @@ kable(
 
 ## Borrador original recuperado
 
-```{r articulo_recuperado, child="../article/Accidentes-de-transito.md"}
+```{r articulo_recuperado, child="archive/Accidentes-de-transito.md"}
 ```

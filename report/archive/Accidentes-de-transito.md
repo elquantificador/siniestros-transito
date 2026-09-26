@@ -12,7 +12,7 @@ Esta situación evidencia un problema inquietante y plantea preguntas fundamenta
 
 El siguiente gráfico proporciona información sobre el número de siniestros y fallecimientos en Ecuador, abarcando el periodo del 2014 hasta 2023. El gráfico refleja la totalidad de los accidentes de tránsito por año según la información proporcionada por la Agencia Nacional de Tránsito hasta noviembre de 2023.
 
-![Gráfico original de siniestros de tránsito](../article/media/image4.png){width=6.26772in height=3.90278in}
+![Gráfico original de siniestros de tránsito](archive/media/image4.png){width=6.26772in height=3.90278in}
 
 Se puede observar que existe una tendencia decreciente en la cantidad de accidentes de tránsito a lo largo del tiempo. La cifra de siniestros de tránsito ha experimentado una reducción aproximada del 50.72%, partiendo de 38,658 siniestros en 2014 y alcanzando 19,028 en 2023. El número de fallecidos en accidentes de tránsito, no graficado en la figura anterior, no muestra una relación o tendencia definida a lo largo de los años, más bien manteniéndose relativamente estable.
 
@@ -20,7 +20,7 @@ Es importante tomar en cuenta que el año 2020 se caracterizó por ser un año e
 
 Por otra parte, también se analizó **las provincias que presentan la mayor tasa de fallecidos debido a accidentes de tránsito en la última década.** En el gráfico a continuación, se puede visualizar detalladamente las tasas de fallecidos en accidentes de tránsito en las 12 provincias, con las cifras más altas de personas que fallecieron en siniestros de tránsito. Estas tasas están expresadas por cada 100,000 habitantes, representando el promedio de personas que han perdido la vida en accidentes de tránsito en relación con la población de cada provincia en los 10 últimos años.
 
-![Gráfico original de tasas provinciales de fallecidos](../article/media/image1.png){width=6.99965in height=3.90495in}
+![Gráfico original de tasas provinciales de fallecidos](archive/media/image1.png){width=6.99965in height=3.90495in}
 
 Observando las estadísticas, la provincia que presenta la tasa promedio más alta (20.72) es Cotopaxi, sugiriendo una situación más desafiante en términos de seguridad vial en comparación con otras provincias. Seguida de cerca por Orellana y Santo Domingo de los Tsáchilas, esta tendencia podría deberse a varios factores entrelazados entre sí. Por ejemplo, la falta de concientización y educación en seguridad vial contribuye a comportamientos irresponsables al volante, como el exceso de velocidad, agravado por la falta de aplicación efectiva de normas de tránsito.
 
@@ -36,15 +36,15 @@ Hasta noviembre de 2023, se documentaron un total de 19,028 accidentes de tráns
 
 > Sin embargo, es relevante destacar que el 7.65% de las personas involucradas en accidentes de tránsito no fueron identificadas en términos de género y edad, por lo cual no fueron incluidas en el gráfico. Este hecho plantea interrogantes sobre la integridad y completitud de los datos recopilados por la ANT.
 
-![Gráfico original de género y edad de las personas involucradas](../article/media/image5.png){width=6.26772in height=3.27778in}
+![Gráfico original de género y edad de las personas involucradas](archive/media/image5.png){width=6.26772in height=3.27778in}
 
 - **Día de la semana:** El Domingo es el día con la frecuencia más alta de accidentes de tránsito, representando el 20.05 % del total. Considerando que el 33.67% de todos los accidentes de tránsito que ocurrieron durante el domingo tuvieron lugar durante las primeras horas de la madrugada, comprendidas entre las 00:00 y las 06:59 horas. Se podría concluir que los accidentes se producen más frecuentemente los fines de semana, quizás debido a patrones de movilidad o comportamientos de conducción durante actividades recreativas. Sin embargo, también es curioso visualizar que los días jueves existe un 18.54 % de accidentes de tránsito, siendo un día laborable, esto puede indicar un aumento de la actividad vial durante la mitad de la semana.
 
-![Gráfico original de siniestros por día de la semana](../article/media/image3.png){width=6.26772in height=3.27778in}
+![Gráfico original de siniestros por día de la semana](archive/media/image3.png){width=6.26772in height=3.27778in}
 
 - **Tipo de transporte:** Los accidentes de tránsito involucran con mayor frecuencia a los automóviles, con el 32,22% del total. Sin embargo, es preocupante que la categoría de "No Identificado" ocupa el segundo lugar con un 22,45%, esto quiere decir que no existe una correcta recopilación de datos para poder obtener información completa sobre la realidad vial en el Ecuador.
 
-![Gráfico original de tipo de transporte involucrado](../article/media/image2.png){width=6.26772in height=2.69444in}
+![Gráfico original de tipo de transporte involucrado](archive/media/image2.png){width=6.26772in height=2.69444in}
 
 ## Conclusión
 

@@ -11,4 +11,4 @@
 /data/intermediate/*
 !/data/intermediate/.gitkeep
 /report/_freeze/
-/report/*.html
+/report/report.html

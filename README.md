@@ -8,7 +8,8 @@ artículo actualizado.
 ## Estructura
 
 ```text
-article/                 Borrador recuperado (Word y Markdown) y versión actualizada (Rmd)
+report/                  Artículo actualizado, reporte de reproducción y archivo original
+report/archive/          Borrador recuperado (Word y Markdown) y sus imágenes originales
 figures/                 Gráficos recuperados para consulta editorial
 data/raw/                Descargas oficiales sin modificar
 data/sources/            Inventario de fuentes y sus enlaces oficiales
@@ -16,15 +17,18 @@ data/intermediate/       Bases preparadas durante el análisis
 scripts/                 Código reproducible del análisis
 output/figures/          Figuras generadas por el código
 output/tables/           Tablas generadas por el código
+report/articulo_actualizado.Rmd  Artículo actualizado en R Markdown
+report/articulo_actualizado.html Artículo actualizado en HTML
+report/articulo_actualizado.docx Artículo actualizado en Word
 report/report.Rmd        Reporte que presenta el artículo actualizado y el borrador
 ```
 
 ## Material recuperado
 
-- [Borrador en Word](article/Accidentes-de-transito.docx): documento recuperado
+- [Borrador en Word](report/archive/Accidentes-de-transito.docx): documento recuperado
   de la carpeta de artículos de Carolina en Google Drive, preservado sin cambios.
-- [Borrador en Markdown](article/Accidentes-de-transito.md): transcripción
-  editable del Word, con las cinco imágenes originales en `article/media/`.
+- [Borrador en Markdown](report/archive/Accidentes-de-transito.md): transcripción
+  editable del Word, con las cinco imágenes originales en `report/archive/media/`.
 - [Referencias visuales del 5 de enero de 2024](figures/reference/): gráficos
   preliminares compartidos durante la conversación sobre el artículo.
 - [Exportaciones de revisión del 21 de febrero de 2024](figures/review-exports/):
@@ -66,7 +70,7 @@ Las bases indican el estado publicado por INEC: 2016 a 2020 son definitivos,
 
 ## Artículo actualizado
 
-[`article/articulo_actualizado.Rmd`](article/articulo_actualizado.Rmd) es la
+[`report/articulo_actualizado.Rmd`](report/articulo_actualizado.Rmd) es la
 versión del artículo de Carolina con los datos del INEC de 2016 a 2025. Sus
 cifras no están escritas a mano: se leen de las tablas en `output/tables/`, de
 modo que se actualizan al volver a ejecutar los scripts. Para verlo junto con
@@ -74,6 +78,13 @@ el borrador original, renderice el reporte desde la raíz del repositorio:
 
 ```text
 Rscript -e 'rmarkdown::render("report/report.Rmd")'
+```
+
+Para renderizar el artículo actualizado por separado en HTML y Word:
+
+```text
+Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "html_document")'
+Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "word_document")'
 ```
 
 El borrador recuperado se conserva sin cambios como referencia editorial. La
