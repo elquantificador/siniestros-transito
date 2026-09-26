@@ -45,10 +45,22 @@ library(knitr)
 
 totales_nacionales <- read_csv(
   "../output/tables/totales_nacionales_2016_2025.csv",
-  show_col_types = FALSE
+  col_types = cols(year = col_character())
 )
 
-kable(totales_nacionales, caption = "Totales nacionales publicados por INEC")
+kable(
+  totales_nacionales,
+  caption = "Totales nacionales publicados por INEC",
+  col.names = c(
+    "A\u00f1o",
+    "Estado del dato",
+    "Fuente",
+    "Fallecidos",
+    "Lesionados",
+    "Siniestros"
+  ),
+  format.args = list(big.mark = ".", decimal.mark = ",")
+)
 ```
 
 ```{r figura-totales, fig.cap="Siniestros, fallecidos y lesionados en Ecuador, 2016-2025.", out.width="100%"}

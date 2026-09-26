@@ -6,7 +6,7 @@
 #   normalized for analysis in data/intermediate/normalized_inputs.
 # Inputs:  INEC traffic-crash tabulations and microdata; INEC population
 #   projections, revision 2024
-# Outputs: Three CSV files in data/intermediate
+# Outputs: Five CSV files in data/intermediate
 # ============================================================
 
 # 0. Setup ----
@@ -43,8 +43,8 @@ dir.create(intermediate_path, recursive = TRUE, showWarnings = FALSE)
 province_codes <- tribble(
   ~province_code, ~province, ~province_2022, ~population_sheet,
   "01", "Azuay", "AZUAY", "azuay_n",
-  "02", "Bolívar", "BOLIVAR", "bolivar_n",
-  "03", "Cañar", "CANAR", "canar_n",
+  "02", "Bol\u00edvar", "BOLIVAR", "bolivar_n",
+  "03", "Ca\u00f1ar", "CANAR", "canar_n",
   "04", "Carchi", "CARCHI", "carchi_n",
   "05", "Cotopaxi", "COTOPAXI", "cotopaxi_n",
   "06", "Chimborazo", "CHIMBORAZO", "chimborazo_n",
@@ -53,53 +53,58 @@ province_codes <- tribble(
   "09", "Guayas", "GUAYAS", "guayas_n",
   "10", "Imbabura", "IMBABURA", "imbabura_n",
   "11", "Loja", "LOJA", "loja_n",
-  "12", "Los Ríos", "LOS RIOS", "los_rios_n",
-  "13", "Manabí", "MANABI", "manabi_n",
+  "12", "Los R\u00edos", "LOS RIOS", "los_rios_n",
+  "13", "Manab\u00ed", "MANABI", "manabi_n",
   "14", "Morona Santiago", "MORONA SANTIAGO", "morona_n",
   "15", "Napo", "NAPO", "napo_n",
   "16", "Pastaza", "PASTAZA", "pastaza_n",
   "17", "Pichincha", "PICHINCHA", "pichincha_n",
   "18", "Tungurahua", "TUNGURAHUA", "tungurahua_n",
   "19", "Zamora Chinchipe", "ZAMORA CHINCHIPE", "zamora_n",
-  "20", "Galápagos", "GALAPAGOS", "galapagos_n",
-  "21", "Sucumbíos", "SUCUMBIOS", "sucumbios_n",
+  "20", "Gal\u00e1pagos", "GALAPAGOS", "galapagos_n",
+  "21", "Sucumb\u00edos", "SUCUMBIOS", "sucumbios_n",
   "22", "Orellana", "ORELLANA", "orellana_n",
   "23",
-  "Santo Domingo de los Tsáchilas",
+  "Santo Domingo de los Ts\u00e1chilas",
   "SANTO DOMINGO DE LOS TSACHILAS",
   "santo_domingo_n",
   "24", "Santa Elena", "SANTA ELENA", "santa_elena_n"
 )
-
-province_names <-
-  province_codes |>
-  transmute(
-    province,
-    province_key = str_to_lower(province) |>
-      str_replace_all(c(
-        "\\u00e1" = "a",
-        "\\u00e9" = "e",
-        "\\u00ed" = "i",
-        "\\u00f1" = "n",
-        "\\u00f3" = "o",
-        "\\u00fa" = "u"
-      ))
-  )
 
 normalise_text <- function(x) {
   x |>
     str_to_upper() |>
     str_squish() |>
     str_replace_all(c(
-      "Á" = "A",
-      "É" = "E",
-      "Í" = "I",
-      "Ñ" = "N",
-      "Ó" = "O",
-      "Ú" = "U",
-      "Ü" = "U"
+      "\\u00c1" = "A",
+      "\\u00c9" = "E",
+      "\\u00cd" = "I",
+      "\\u00d1" = "N",
+      "\\u00d3" = "O",
+      "\\u00da" = "U",
+      "\\u00dc" = "U"
     ))
 }
+
+make_province_key <- function(x) {
+  x |>
+    str_to_lower() |>
+    str_replace_all(c(
+      "\\u00e1" = "a",
+      "\\u00e9" = "e",
+      "\\u00ed" = "i",
+      "\\u00f1" = "n",
+      "\\u00f3" = "o",
+      "\\u00fa" = "u"
+    ))
+}
+
+province_names <-
+  province_codes |>
+  transmute(
+    province,
+    province_key = make_province_key(province)
+  )
 
 # 1. Read inputs ----
 
@@ -280,26 +285,48 @@ history_years <-
   ) |>
   select(source_column, year, data_status)
 
-siniestros_historia_provincial <-
+# Each metric block opens with INEC's national row, followed by the provinces.
+history_metrics <-
   history_raw |>
   mutate(
     metric = case_when(
-      str_detect(a, "^Número de siniestros") ~ "siniestros",
-      str_detect(a, "^Número de fallecidos") ~ "fallecidos",
-      str_detect(a, "^Número de lesionados") ~ "lesionados"
+      str_detect(a, "^N\\u00famero de siniestros") ~ "siniestros",
+      str_detect(a, "^N\\u00famero de fallecidos") ~ "fallecidos",
+      str_detect(a, "^N\\u00famero de lesionados") ~ "lesionados"
     ),
-    province_key = str_to_lower(a) |>
-      str_replace_all(c(
-        "\\u00e1" = "a",
-        "\\u00e9" = "e",
-        "\\u00ed" = "i",
-        "\\u00f1" = "n",
-        "\\u00f3" = "o",
-        "\\u00fa" = "u"
-      ))
+    national = !is.na(metric),
+    province_key = make_province_key(a)
   ) |>
-  fill(metric) |>
-  filter(!is.na(metric), !str_detect(a, "^Número de")) |>
+  fill(metric)
+
+siniestros_historia_nacional <-
+  history_metrics |>
+  filter(national) |>
+  select(metric, all_of(history_columns)) |>
+  pivot_longer(
+    cols = all_of(history_columns),
+    names_to = "source_column",
+    values_to = "value"
+  ) |>
+  inner_join(
+    history_years,
+    by = join_by(source_column),
+    relationship = "many-to-one",
+    multiple = "error",
+    unmatched = "error"
+  ) |>
+  transmute(
+    year = as.integer(year),
+    metric,
+    value = as.integer(round(as.numeric(value))),
+    data_status,
+    source_series = "INEC tabulado provincial 11"
+  ) |>
+  arrange(year, metric)
+
+siniestros_historia_provincial <-
+  history_metrics |>
+  filter(!is.na(metric), !str_detect(a, "^N\\u00famero de")) |>
   left_join(
     province_names,
     by = join_by(province_key),
@@ -325,11 +352,70 @@ siniestros_historia_provincial <-
     province,
     year = as.integer(year),
     metric,
-    value = as.integer(value),
+    value = as.integer(round(as.numeric(value))),
     data_status,
     source_series = "INEC tabulado provincial 11"
   ) |>
   arrange(province, year, metric)
+
+if (
+  nrow(siniestros_historia_nacional) != 30L ||
+    anyNA(siniestros_historia_nacional)
+) {
+  stop(
+    "INEC national history must have 3 metrics x 10 years = 30 rows ",
+    "without missing values; found ",
+    nrow(siniestros_historia_nacional),
+    " rows",
+    call. = FALSE
+  )
+}
+
+if (
+  nrow(siniestros_historia_provincial) != 720L ||
+    n_distinct(siniestros_historia_provincial$province) != 24L ||
+    anyNA(siniestros_historia_provincial)
+) {
+  stop(
+    "INEC provincial history must have 24 provinces x 3 metrics x 10 years ",
+    "= 720 rows without missing values; found ",
+    nrow(siniestros_historia_provincial),
+    " rows",
+    call. = FALSE
+  )
+}
+
+history_mismatches <-
+  siniestros_historia_provincial |>
+  summarise(provincial_value = sum(value), .by = c(year, metric)) |>
+  full_join(
+    siniestros_historia_nacional |>
+      select(year, metric, national_value = value),
+    by = join_by(year, metric),
+    relationship = "one-to-one",
+    multiple = "error"
+  ) |>
+  filter(
+    is.na(provincial_value) |
+      is.na(national_value) |
+      provincial_value != national_value
+  )
+
+if (nrow(history_mismatches) > 0) {
+  stop(
+    "INEC provincial history does not add up to the national totals for: ",
+    history_mismatches |>
+      mutate(
+        detail = str_glue(
+          "{metric} {year} (provinces {provincial_value}, ",
+          "national {national_value})"
+        )
+      ) |>
+      pull(detail) |>
+      str_flatten(", "),
+    call. = FALSE
+  )
+}
 
 # 3. Prepare recent traffic-crash records ----
 
@@ -341,16 +427,7 @@ siniestros_recientes_raw <-
     siniestros_2025
   ) |>
   mutate(
-    province_2022 = str_to_upper(provincia) |>
-      str_replace_all(c(
-        "Á" = "A",
-        "É" = "E",
-        "Í" = "I",
-        "Ñ" = "N",
-        "Ó" = "O",
-        "Ú" = "U",
-        "Ü" = "U"
-      )),
+    province_2022 = normalise_text(provincia),
     province_code = str_pad(provincia, width = 2, side = "left", pad = "0")
   )
 
@@ -589,6 +666,11 @@ message("Writing prepared data to data/intermediate")
 write_csv(
   siniestros_historia_provincial,
   file.path(intermediate_path, "siniestros_historia_provincial_2016_2025.csv")
+)
+
+write_csv(
+  siniestros_historia_nacional,
+  file.path(intermediate_path, "siniestros_historia_nacional_2016_2025.csv")
 )
 
 write_csv(
