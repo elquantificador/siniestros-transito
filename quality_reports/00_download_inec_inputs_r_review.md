@@ -1,35 +1,35 @@
-# Seguimiento de revisión: descarga y preparación
+# R Code Review: 00_download_inec_inputs.R
 
-**Fecha:** 2026-09-26
-**Alcance:** `scripts/00_download_inec_inputs.R` y `scripts/01_prepare_data.R`
+**Date:** 2026-09-26
+**Reviewer:** r-reviewer agent
 
-## Resultado
+## Summary
 
-La revisión anterior señaló que los nombres internos de los ZIP de INEC no
-coincidían con las rutas que usaba la preparación. Ese problema está resuelto.
-El descargador conserva los ZIP originales en `data/raw/` y copia el único
-archivo de datos de cada ZIP a `data/intermediate/normalized_inputs/`, con un
-nombre estable. La preparación consume únicamente esas copias de trabajo.
+- **Total issues:** 0
+- **Critical:** 0
+- **High:** 0
+- **Medium:** 0
+- **Low:** 0
+- **Ready:** Yes.
 
-Las etiquetas para zona, clase y causa se obtienen del archivo SPSS oficial de
-2025. Las categorías de 2022, que llegan como texto, y los códigos de
-2023-2025 quedan en la misma clasificación. Las columnas originales se
-conservan como `zone_source`, `class_source` y `cause_source`.
+The script is human-followable from setup through download, extraction,
+normalization, and write. It keeps the official downloads in `data/raw/`,
+creates stable analysis copies in `data/intermediate/normalized_inputs/`, and
+uses the documented source URLs and filenames.
 
-El cantón no se traduce de forma supuesta: 2022 conserva el nombre publicado y
-2023-2025 conservan el código publicado.
+## Verification
 
-## Verificación ejecutada
+- `Rscript scripts/00_download_inec_inputs.R` completed successfully with the
+  existing official local cache.
+- The script selected a working Python 3 interpreter and completed the ZIP
+  extraction steps.
+- `lintr::lint_dir("scripts")` returned zero findings.
+- The script does not require raw files to be committed to Git; the source
+  inventory in `data/sources/source_manifest.csv` records their provenance.
 
-- `Rscript scripts/00_download_inec_inputs.R` terminó correctamente usando la
-  caché oficial local.
-- `Rscript scripts/01_prepare_data.R` terminó correctamente.
-- `lintr` no reportó problemas en ninguno de los dos scripts.
-- La preparación produjo 84.299 registros recientes, 720 filas de la serie
-  provincial y 240 filas de población.
-- No quedaron categorías de zona, clase o causa sin etiqueta.
+The run emitted Windows locale and package-build warnings from the local R
+installation, but no script error.
 
-## Pendiente editorial
+## Findings
 
-Esta etapa prepara los datos. La actualización de las cifras, visualizaciones
-y redacción del artículo se hará en los siguientes scripts y en el reporte Rmd.
+No current findings.
