@@ -83,7 +83,7 @@ Rscript -e 'rmarkdown::render("report/report.Rmd")'
 Para renderizar el artículo actualizado por separado en HTML y Word:
 
 ```text
-Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "html_document")'
+Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "html_document", output_options = list(pandoc_args = c("--metadata", "title=Una mirada integral a los siniestros de tránsito en Ecuador")))'
 Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "word_document")'
 ```
 

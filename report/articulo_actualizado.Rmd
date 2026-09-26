@@ -101,7 +101,9 @@ enfoque del texto original y retiró los apartados que los nuevos datos no
 permiten actualizar (sexo, edad y tipo de vehículo). Las cifras y los gráficos
 se generan con código reproducible (véase la nota metodológica).*
 
-## Introducción
+*Este artículo examina cómo cambiaron los siniestros, los fallecidos y los
+lesionados entre 2016 y 2025, qué provincias registraron las tasas más altas y
+qué características tuvieron los siniestros registrados en 2025.*
 
 De acuerdo con la OMS (2026), a nivel mundial fallecen aproximadamente 1,16
 millones de personas cada año a causa de siniestros de tránsito. En Ecuador,
@@ -120,17 +122,24 @@ detallada a 2025. Esta radiografía cuantitativa busca poner esos datos al
 alcance del público en general, dada su importancia para la formulación de
 política pública.
 
-## Siniestros y fallecidos entre 2016 y 2025
+## Hay menos siniestros registrados, pero más fallecidos por cada 100 siniestros
 
 El siguiente gráfico muestra el número de siniestros, fallecidos y lesionados
 por año en Ecuador entre 2016 y 2025, según la serie nacional publicada por el
 INEC.
 
-```{r articulo-figura-totales, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito, fallecidos y lesionados en Ecuador, 2016-2025."}
+*Gráfico 1: Siniestros de tránsito, fallecidos y lesionados en Ecuador,
+2016-2025.*
+
+```{r articulo-figura-totales, echo=FALSE, out.width="84%"}
 knitr::include_graphics(
   file.path(figures_path, "totales_nacionales_2016_2025.png")
 )
 ```
+
+*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11.
+Nota: serie nacional de 2016 a 2025; los datos de 2016 a 2020 son definitivos,
+los de 2021 a 2023 semidefinitivos y los de 2024 y 2025 provisionales.*
 
 Los siniestros registrados muestran una tendencia decreciente: pasaron de
 `r n_fmt(inicio$siniestros)` en 2016 a `r n_fmt(fin$siniestros)` en 2025, una
@@ -160,18 +169,26 @@ El año 2020 fue excepcional, con `r n_fmt(anio(2020)$siniestros)` siniestros y
 Esto se explica, en gran medida, por las restricciones de movilidad dispuestas
 durante la pandemia de COVID-19, que redujeron la circulación de vehículos.
 
-## Provincias con mayor tasa de fallecidos
+## Cotopaxi registra la tasa promedio de fallecidos más alta
 
 El siguiente gráfico presenta la tasa promedio anual de fallecidos por
 siniestros de tránsito en las 24 provincias entre 2016 y 2025. La tasa expresa
 el número de fallecidos por cada 100.000 habitantes y corresponde al promedio
 de las tasas anuales de cada provincia.
 
-```{r articulo-figura-tasas, echo=FALSE, out.width="100%", fig.cap="Tasa promedio anual de fallecidos por siniestros de tr\u00e1nsito, por provincia, 2016-2025."}
+*Gráfico 2: Tasa promedio anual de fallecidos por siniestros de tránsito, por
+provincia, 2016-2025.*
+
+```{r articulo-figura-tasas, echo=FALSE, out.width="84%"}
 knitr::include_graphics(
   file.path(figures_path, "tasas_fallecidos_provinciales_2016_2025.png")
 )
 ```
+
+*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11,
+y estimaciones y proyecciones de población, revisión 2024. Nota: fallecidos
+por cada 100.000 habitantes; la tasa es el promedio simple de las tasas
+anuales de cada provincia entre 2016 y 2025.*
 
 `r tasa(1)$province` presenta la tasa promedio más alta
 (`r d_fmt(tasa(1)$tasa_promedio_anual_100_mil)` fallecidos por cada 100.000
@@ -202,7 +219,7 @@ señalización. Por ello, es fundamental que las instituciones responsables de l
 seguridad vial analicen la situación de cada provincia y diseñen estrategias
 para reducir su tasa de fallecidos.
 
-## La situación en 2025
+## En 2025, la mayoría de los siniestros ocurrió en zonas urbanas
 
 En 2025 se registraron `r n_fmt(indicador("siniestros"))` siniestros de
 tránsito, con `r n_fmt(indicador("fallecidos"))` fallecidos y
@@ -215,7 +232,9 @@ distinta de los fallecidos por cada 100 siniestros mencionada antes. Además,
 del total) dejaron al menos un fallecido. Según el INEC, estas cifras son
 provisionales. A continuación se detallan sus principales características.
 
-**Causas.** El INEC agrupa las causas registradas en diez categorías. Las tres
+### La impericia fue la causa registrada más frecuente
+
+El INEC agrupa las causas registradas en diez categorías. Las tres
 más frecuentes son la impericia e imprudencia del conductor
 (`r p_fmt(causa(causas_principales[1]))` de los siniestros), el exceso de
 velocidad (`r p_fmt(causa(causas_principales[2]))`) y el irrespeto a las
@@ -225,11 +244,20 @@ el consumo de drogas aparece en el `r p_fmt(causa("^Embriaguez"))` de los
 casos. Estas categorías no son comparables con las 27 causas detalladas de la
 ANT que usaba la versión original de este artículo.
 
-```{r articulo-figura-causas, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito seg\u00fan causa registrada, Ecuador, 2025."}
+*Gráfico 3: Siniestros de tránsito según causa registrada, Ecuador, 2025.*
+
+```{r articulo-figura-causas, echo=FALSE, out.width="84%"}
 knitr::include_graphics(file.path(figures_path, "distribucion_causas_2025.png"))
 ```
 
-**Día y hora.** El domingo es el día con más siniestros
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
+2025. Nota: participación de cada causa en el total de siniestros registrados;
+el INEC agrupa las causas en diez categorías y los datos de 2025 son
+provisionales.*
+
+### Los domingos concentraron más siniestros
+
+El domingo es el día con más siniestros
 (`r p_fmt(dia(7))` del total), seguido por el sábado
 (`r p_fmt(dia(6))`). Entre los dos concentran el
 `r p_fmt(dia(7) + dia(6))` de los siniestros, frente al
@@ -244,11 +272,20 @@ permiten comprobarlo. En los cálculos por hora se excluyen
 (`r p_fmt(indicador("siniestros_sin_hora") / indicador("siniestros"))` del
 total) que no tienen hora registrada.
 
-```{r articulo-figura-dias, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito seg\u00fan d\u00eda de la semana, Ecuador, 2025."}
+*Gráfico 4: Siniestros de tránsito según día de la semana, Ecuador, 2025.*
+
+```{r articulo-figura-dias, echo=FALSE, out.width="84%"}
 knitr::include_graphics(file.path(figures_path, "distribucion_dias_2025.png"))
 ```
 
-**Zona y clase de siniestro.** El
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
+2025. Nota: participación de cada día en el total de siniestros registrados;
+los cálculos por hora excluyen los registros sin hora, que se identifican en el
+texto.*
+
+### Los atropellos tuvieron más peso en las zonas urbanas
+
+El
 `r p_fmt(indicador("siniestros_zona_urbana") / indicador("siniestros"))` de los
 siniestros ocurrió en zonas urbanas. Los choques son la clase más frecuente
 (`r p_fmt(clase("^Choques"))` del total), seguidos por las pérdidas de pista,
@@ -260,18 +297,27 @@ que las pérdidas de pista son relativamente más comunes en las zonas rurales
 (`r p_fmt(zona("Rural", perdida_pista))` frente a
 `r p_fmt(zona("Urbana", perdida_pista))`).
 
-```{r articulo-figura-zona, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito por zona y clase: participaci\u00f3n de cada clase en los siniestros de su zona, Ecuador, 2025."}
+*Gráfico 5: Siniestros de tránsito por zona y clase: participación de cada
+clase en los siniestros de su zona, Ecuador, 2025.*
+
+```{r articulo-figura-zona, echo=FALSE, out.width="84%"}
 knitr::include_graphics(
   file.path(figures_path, "distribucion_zona_clase_2025.png")
 )
 ```
 
-**Sexo, edad y tipo de vehículo.** Los datos abiertos del INEC usados en esta
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
+2025. Nota: participación de cada clase dentro de su zona (urbana o rural);
+los datos de 2025 son provisionales.*
+
+### Los datos no permiten actualizar sexo, edad y tipo de vehículo
+
+Los datos abiertos del INEC usados en esta
 actualización no incluyen el sexo ni la edad de las personas involucradas, ni
 el tipo de vehículo. Por eso, esta versión no actualiza las cifras de la
 versión original sobre esos temas.
 
-## Conclusión
+## ¿Y ahora qué?
 
 Con base en los datos presentados en este artículo, se puede concluir lo
 siguiente:
