@@ -241,6 +241,7 @@ figura_totales_nacionales <-
   geom_line(linewidth = 0.8, colour = "#006D77") +
   geom_point(aes(colour = data_status), size = 2.2) +
   facet_wrap(~indicador, scales = "free_y") +
+  expand_limits(y = 0) +
   scale_x_continuous(
     breaks = seq(analysis_start_year, analysis_end_year, by = 2)
   ) +
