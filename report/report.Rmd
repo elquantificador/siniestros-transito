@@ -5,22 +5,23 @@ date: "2026-09-26"
 output:
   html_document:
     toc: false
-knitr:
-  opts_chunk:
-    echo: false
-    warning: false
-    message: false
 ---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
 
 ## Propósito y alcance
 
-Este cuaderno conserva el artículo de Carolina Espinosa Espinoza y documenta
-la actualización reproducible con los datos más recientes disponibles de INEC.
-El texto original permanece debajo, sin reemplazar sus cifras ni sus gráficos.
+Este cuaderno presenta la versión actualizada del artículo de Carolina Espinosa
+Espinoza, con los datos más recientes disponibles del INEC. Todas sus cifras se
+calculan a partir de las tablas que produce el código. El borrador original
+permanece al final, sin cambios en sus cifras ni en sus gráficos.
 
 La fuente actual permite reconstruir la serie de siniestros, fallecidos y
 lesionados desde 2016; las tasas provinciales con las proyecciones de población
-revisadas; y las distribuciones de 2025 por causa, día, zona y clase. No permite
+revisadas; y las distribuciones de 2025 por causa, día, hora, zona y clase. No
+permite
 actualizar las secciones de sexo, edad o tipo de vehículo.
 
 ## Flujo de trabajo
@@ -37,9 +38,12 @@ Los dos primeros scripts descargan y preparan los archivos. El tercero crea
 las tablas y figuras usadas en esta reproducción. Los datos de 2024 y 2025 son
 provisionales según la publicación de INEC.
 
-## Resultados actualizados
+```{r articulo_actualizado, child="../article/articulo_actualizado.Rmd"}
+```
 
-```{r resultados, message=FALSE}
+## Anexo: totales nacionales
+
+```{r resultados}
 library(readr)
 library(knitr)
 
@@ -47,10 +51,15 @@ totales_nacionales <- read_csv(
   "../output/tables/totales_nacionales_2016_2025.csv",
   col_types = cols(year = col_character())
 )
+totales_nacionales$data_status <- c(
+  definitive = "Definitivo",
+  semi_definitive = "Semidefinitivo",
+  provisional = "Provisional"
+)[totales_nacionales$data_status]
 
 kable(
   totales_nacionales,
-  caption = "Totales nacionales publicados por INEC",
+  caption = "Totales nacionales publicados por el INEC",
   col.names = c(
     "A\u00f1o",
     "Estado del dato",
@@ -61,18 +70,6 @@ kable(
   ),
   format.args = list(big.mark = ".", decimal.mark = ",")
 )
-```
-
-```{r figura-totales, fig.cap="Siniestros, fallecidos y lesionados en Ecuador, 2016-2025.", out.width="100%"}
-knitr::include_graphics("../output/figures/totales_nacionales_2016_2025.png")
-```
-
-```{r figura-tasas, fig.cap="Tasa promedio anual de fallecidos por siniestros de tránsito, por provincia, 2016-2025.", out.width="100%"}
-knitr::include_graphics("../output/figures/tasas_fallecidos_provinciales_2016_2025.png")
-```
-
-```{r figura-causas, fig.cap="Siniestros por causa registrada en Ecuador, 2025.", out.width="100%"}
-knitr::include_graphics("../output/figures/distribucion_causas_2025.png")
 ```
 
 ## Borrador original recuperado

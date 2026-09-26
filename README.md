@@ -8,7 +8,7 @@ artículo actualizado.
 ## Estructura
 
 ```text
-article/                 Borrador recuperado en Word y una copia editable en Markdown
+article/                 Borrador recuperado (Word y Markdown) y versión actualizada (Rmd)
 figures/                 Gráficos recuperados para consulta editorial
 data/raw/                Descargas oficiales sin modificar
 data/sources/            Inventario de fuentes y sus enlaces oficiales
@@ -16,7 +16,7 @@ data/intermediate/       Bases preparadas durante el análisis
 scripts/                 Código reproducible del análisis
 output/figures/          Figuras generadas por el código
 output/tables/           Tablas generadas por el código
-report/report.Rmd        Reporte de trabajo en R Markdown que incorpora el borrador
+report/report.Rmd        Reporte que presenta el artículo actualizado y el borrador
 ```
 
 ## Material recuperado
@@ -62,6 +62,20 @@ escribe las tablas descriptivas en `output/tables/` y las figuras en
   su ruta completa.
 
 Las bases indican el estado publicado por INEC: 2016 a 2020 son definitivos,
-2021 a 2023 semidefinitivos y 2024 a 2025 provisionales. Todavía no se han
-reemplazado las cifras ni los gráficos del texto de Carolina; el borrador
-recuperado sigue siendo una referencia editorial, no un resultado validado.
+2021 a 2023 semidefinitivos y 2024 a 2025 provisionales.
+
+## Artículo actualizado
+
+[`article/articulo_actualizado.Rmd`](article/articulo_actualizado.Rmd) es la
+versión del artículo de Carolina con los datos del INEC de 2016 a 2025. Sus
+cifras no están escritas a mano: se leen de las tablas en `output/tables/`, de
+modo que se actualizan al volver a ejecutar los scripts. Para verlo junto con
+el borrador original, renderice el reporte desde la raíz del repositorio:
+
+```text
+Rscript -e 'rmarkdown::render("report/report.Rmd")'
+```
+
+El borrador recuperado se conserva sin cambios como referencia editorial. La
+versión actualizada no incluye las secciones de sexo, edad y tipo de vehículo,
+porque los datos abiertos del INEC no contienen esas variables.
