@@ -33,7 +33,7 @@ dir.create(tables_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(figures_path, recursive = TRUE, showWarnings = FALSE)
 
 theme_article <-
-  theme_minimal(base_size = 14, base_family = "serif") +
+  theme_minimal(base_size = 14, base_family = "sans") +
   theme(
     legend.position = "bottom",
     panel.grid.minor = element_blank()
