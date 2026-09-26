@@ -19,6 +19,7 @@ library(stringr)
 library(tidyr)
 
 history_file <- "data/intermediate/siniestros_historia_provincial_2016_2025.csv"
+national_file <- "data/intermediate/siniestros_historia_nacional_2016_2025.csv"
 population_file <- "data/intermediate/poblacion_provincial_2016_2025.csv"
 recent_file <- "data/intermediate/siniestros_recientes_2022_2025.csv"
 tables_path <- "output/tables"
@@ -44,19 +45,25 @@ theme_article <-
 message("Reading prepared INEC traffic-crash data")
 
 siniestros_historia <- read_csv(history_file, show_col_types = FALSE)
+siniestros_nacionales <- read_csv(national_file, show_col_types = FALSE)
 poblacion_provincial <- read_csv(population_file, show_col_types = FALSE)
 siniestros_recientes <- read_csv(recent_file, show_col_types = FALSE)
 
 # 2. Prepare descriptive tables ----
 
 totales_nacionales <-
-  siniestros_historia |>
+  siniestros_nacionales |>
   filter(year >= analysis_start_year, year <= analysis_end_year) |>
-  summarise(
-    total = sum(value, na.rm = TRUE),
-    .by = c(year, metric, data_status, source_series)
+  select(year, metric, value, data_status, source_series) |>
+  pivot_wider(names_from = metric, values_from = value) |>
+  select(
+    year,
+    data_status,
+    source_series,
+    fallecidos,
+    lesionados,
+    siniestros
   ) |>
-  pivot_wider(names_from = metric, values_from = total) |>
   arrange(year)
 
 tasas_anuales_provinciales <-
@@ -94,22 +101,6 @@ tasas_promedio_provinciales <-
   ) |>
   arrange(desc(tasa_promedio_anual_100_mil))
 
-tasas_figura_provinciales <-
-  tasas_promedio_provinciales |>
-  mutate(
-    province_figure = recode(
-      province,
-      "BolC-var" = "Bol\u00edvar",
-      "CaC1ar" = "Ca\u00f1ar",
-      "GalC!pagos" = "Gal\u00e1pagos",
-      "Los RC-os" = "Los R\u00edos",
-      "ManabC-" = "Manab\u00ed",
-      "Santo Domingo de los TsC!chilas" =
-        "Santo Domingo de los Ts\u00e1chilas",
-      "SucumbC-os" = "Sucumb\u00edos"
-    )
-  )
-
 siniestros_2025 <-
   siniestros_recientes |>
   filter(year == latest_year)
@@ -134,10 +125,6 @@ distribucion_causa_2025 <-
     source_series = serie_fuente_2025
   ) |>
   arrange(desc(siniestros))
-
-distribucion_causa_figura_2025 <-
-  distribucion_causa_2025 |>
-  mutate(cause_figure = enc2utf8(cause))
 
 orden_dias <- c(
   "Lunes",
@@ -186,10 +173,6 @@ distribucion_zona_clase_2025 <-
   ) |>
   arrange(zone, desc(siniestros))
 
-zona_clase_figura_2025 <-
-  distribucion_zona_clase_2025 |>
-  mutate(class_figure = enc2utf8(class))
-
 # 3. Build figures ----
 
 totales_nacionales_largos <-
@@ -218,6 +201,7 @@ figura_totales_nacionales <-
   ) +
   scale_y_continuous(labels = label_comma(big.mark = ".", decimal.mark = ",")) +
   scale_colour_manual(
+    breaks = c("definitive", "semi_definitive", "provisional"),
     values = c(
       "definitive" = "#006D77",
       "semi_definitive" = "#CA6702",
@@ -244,10 +228,10 @@ figura_totales_nacionales <-
 
 figura_tasas_provinciales <-
   ggplot(
-    tasas_figura_provinciales,
+    tasas_promedio_provinciales,
     aes(
       x = tasa_promedio_anual_100_mil,
-      y = fct_reorder(province_figure, tasa_promedio_anual_100_mil)
+      y = fct_reorder(province, tasa_promedio_anual_100_mil)
     )
   ) +
   geom_col(fill = "#0A9396") +
@@ -273,8 +257,8 @@ figura_tasas_provinciales <-
 
 figura_causas_2025 <-
   ggplot(
-    distribucion_causa_figura_2025,
-    aes(x = siniestros, y = fct_reorder(cause_figure, siniestros))
+    distribucion_causa_2025,
+    aes(x = siniestros, y = fct_reorder(cause, siniestros))
   ) +
   geom_col(fill = "#EE9B00") +
   scale_x_continuous(labels = label_comma(big.mark = ".", decimal.mark = ",")) +
@@ -303,12 +287,27 @@ figura_dias_2025 <-
 
 figura_zona_clase_2025 <-
   ggplot(
-    zona_clase_figura_2025,
-    aes(x = zone, y = fct_reorder(class_figure, siniestros), fill = siniestros)
+    distribucion_zona_clase_2025,
+    aes(x = zone, y = fct_reorder(class, siniestros), fill = siniestros)
   ) +
   geom_tile(colour = "white", linewidth = 0.8) +
-  geom_text(aes(label = siniestros), colour = "white", size = 3.5) +
-  scale_fill_gradient(low = "#94D2BD", high = "#005F73") +
+  geom_text(
+    aes(
+      label = label_comma(big.mark = ".", decimal.mark = ",")(siniestros),
+      colour = if_else(
+        siniestros > mean(range(siniestros)),
+        "white",
+        "#001219"
+      )
+    ),
+    size = 3.5
+  ) +
+  scale_colour_identity() +
+  scale_fill_gradient(
+    low = "#94D2BD",
+    high = "#005F73",
+    labels = label_comma(big.mark = ".", decimal.mark = ",")
+  ) +
   labs(
     title = "Siniestros de tr\u00e1nsito por zona y clase",
     subtitle = "Ecuador, 2025",
@@ -318,7 +317,10 @@ figura_zona_clase_2025 <-
     caption = "Fuente: INEC, microdatos abiertos. Dato provisional."
   ) +
   theme_article +
-  theme(panel.grid = element_blank())
+  theme(
+    panel.grid = element_blank(),
+    legend.key.width = unit(1.5, "cm")
+  )
 
 # 4. Write outputs ----
 
@@ -390,7 +392,8 @@ walk2(
       plot = figura,
       width = 23,
       height = 15,
-      units = "cm"
+      units = "cm",
+      device = cairo_pdf
     )
   }
 )

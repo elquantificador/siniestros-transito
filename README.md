@@ -40,13 +40,26 @@ La primera preparación de datos está lista y se ejecuta en este orden:
 ```text
 Rscript scripts/00_download_inec_inputs.R
 Rscript scripts/01_prepare_data.R
+Rscript scripts/02_describe_data.R
 ```
 
 El primer script descarga los archivos originales de INEC a `data/raw/`. Para
 evitar que nombres inconsistentes dentro de los ZIP afecten al análisis, deja
 copias de trabajo con nombres estables en `data/intermediate/normalized_inputs/`.
 El segundo script produce una serie provincial de 2016 a 2025, los microdatos
-de 2022 a 2025 y los denominadores provinciales de población.
+de 2022 a 2025 y los denominadores provinciales de población. El tercero
+escribe las tablas descriptivas en `output/tables/` y las figuras en
+`output/figures/`.
+
+### Requisitos
+
+- R con los paquetes dplyr, forcats, ggplot2, haven, janitor, openxlsx2,
+  purrr, ragg, readr, scales, stringr, tibble, tidyr y zip. El reporte
+  requiere además knitr y rmarkdown.
+- Python 3, solo con la biblioteca estándar, para extraer los datos de los ZIP
+  de INEC. El descargador busca `python3` y `python` (y `py -3` en Windows);
+  para usar otro intérprete, defina la variable de entorno `INEC_PYTHON` con
+  su ruta completa.
 
 Las bases indican el estado publicado por INEC: 2016 a 2020 son definitivos,
 2021 a 2023 semidefinitivos y 2024 a 2025 provisionales. Todavía no se han

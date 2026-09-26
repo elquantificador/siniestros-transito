@@ -4,6 +4,8 @@
 # Purpose: Download and extract the official INEC files needed to reproduce
 #   the traffic-crash article. Original downloads are cached in data/raw;
 #   stable copies for analysis are written to data/intermediate.
+#   Extraction requires Python 3 (standard library only); set INEC_PYTHON
+#   to choose the interpreter.
 # Inputs:  Official INEC URLs for traffic crashes and population projections
 # Outputs: Official INEC files in data/raw and stable analysis copies.
 # ============================================================
@@ -191,6 +193,45 @@ dir.create(raw_directory, recursive = TRUE, showWarnings = FALSE)
 dir.create(normalized_directory, recursive = TRUE, showWarnings = FALSE)
 dir.create(download_state_directory, recursive = TRUE, showWarnings = FALSE)
 
+# INEC_PYTHON overrides the interpreter; otherwise use the first working one.
+
+resolve_python_command <- function() {
+  python_override <- Sys.getenv("INEC_PYTHON")
+  candidates <- if (nzchar(python_override)) {
+    list(python_override)
+  } else if (.Platform$OS.type == "windows") {
+    list("python3", "python", c("py", "-3"))
+  } else {
+    list("python3", "python")
+  }
+
+  for (candidate in candidates) {
+    python_status <- tryCatch(
+      suppressWarnings(system2(
+        candidate[1],
+        args = c(
+          candidate[-1],
+          "-c",
+          shQuote("import sys; sys.exit(0 if sys.version_info[0] == 3 else 1)")
+        ),
+        stdout = FALSE,
+        stderr = FALSE
+      )),
+      error = function(error) 1L
+    )
+    if (isTRUE(python_status == 0L)) {
+      return(candidate)
+    }
+  }
+
+  stop(
+    "Python 3 is required to extract INEC data files but no working ",
+    "interpreter was found. Install Python 3 or set INEC_PYTHON to the ",
+    "full path of a Python 3 executable, then rerun this script.",
+    call. = FALSE
+  )
+}
+
 # 1. Download official source files ----
 
 message("Downloading missing INEC source files")
@@ -315,9 +356,11 @@ extract_inec_zip <- function(
 
 extract_inec_data <- function(zip_file, destination, extension) {
   if (!file.exists(destination)) {
+    python_command <- resolve_python_command()
     extraction_status <- system2(
-      "python",
+      python_command[1],
       args = c(
+        python_command[-1],
         shQuote("scripts/extract_inec_member.py"),
         shQuote(zip_file),
         shQuote(destination),
