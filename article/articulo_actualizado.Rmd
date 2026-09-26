@@ -260,7 +260,7 @@ que las pérdidas de pista son relativamente más comunes en las zonas rurales
 (`r p_fmt(zona("Rural", perdida_pista))` frente a
 `r p_fmt(zona("Urbana", perdida_pista))`).
 
-```{r articulo-figura-zona, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito por zona y clase, Ecuador, 2025."}
+```{r articulo-figura-zona, echo=FALSE, out.width="100%", fig.cap="Siniestros de tr\u00e1nsito por zona y clase: participaci\u00f3n de cada clase en los siniestros de su zona, Ecuador, 2025."}
 knitr::include_graphics(
   file.path(figures_path, "distribucion_zona_clase_2025.png")
 )
