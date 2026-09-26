@@ -229,6 +229,10 @@ totales_nacionales_largos <-
       "siniestros" = "Siniestros",
       "fallecidos" = "Fallecidos",
       "lesionados" = "Lesionados"
+    ),
+    indicador = factor(
+      indicador,
+      levels = c("Siniestros", "Fallecidos", "Lesionados")
     )
   )
 
@@ -256,7 +260,7 @@ figura_totales_nacionales <-
     )
   ) +
   labs(
-    title = "Siniestros, fallecidos y lesionados por tr\u00e1nsito",
+    title = "Siniestros de tr\u00e1nsito, fallecidos y lesionados",
     subtitle = "Ecuador, 2016\u20132025",
     x = NULL,
     y = "N\u00famero de casos",
@@ -286,7 +290,7 @@ figura_tasas_provinciales <-
   labs(
     title = "Tasa promedio anual de fallecidos por siniestros de tr\u00e1nsito",
     subtitle = "Por provincia, Ecuador, 2016\u20132025",
-    x = "Fallecidos por cada 100 mil habitantes",
+    x = "Fallecidos por cada 100.000 habitantes",
     y = NULL,
     caption = str_c(
       "Fuente: INEC, tabulado provincial 11 y proyecciones de poblaci\u00f3n, ",
@@ -296,9 +300,18 @@ figura_tasas_provinciales <-
   theme_article +
   theme(panel.grid.major.y = element_blank())
 
+# Figure labels fix two INEC labels; the tables keep the official wording.
 figura_causas_2025 <-
   ggplot(
-    distribucion_causa_2025,
+    distribucion_causa_2025 |>
+      mutate(
+        cause = recode(
+          cause,
+          "Exceso velocidad" = "Exceso de velocidad",
+          "Mal rebasamiento invadir carril" =
+            "Mal rebasamiento o invasi\u00f3n de carril"
+        )
+      ),
     aes(x = siniestros, y = fct_reorder(cause, siniestros))
   ) +
   geom_col(fill = "#EE9B00") +
@@ -329,32 +342,46 @@ figura_dias_2025 <-
 figura_zona_clase_2025 <-
   ggplot(
     distribucion_zona_clase_2025,
-    aes(x = zone, y = fct_reorder(class, siniestros), fill = siniestros)
+    aes(
+      x = zone,
+      y = fct_reorder(class, siniestros, .fun = sum),
+      fill = participacion_zona
+    )
   ) +
   geom_tile(colour = "white", linewidth = 0.8) +
   geom_text(
     aes(
-      label = label_comma(big.mark = ".", decimal.mark = ",")(siniestros),
+      label = str_c(
+        label_percent(accuracy = 0.1, decimal.mark = ",", suffix = " %")(
+          participacion_zona
+        ),
+        "\n",
+        label_comma(big.mark = ".", decimal.mark = ",")(siniestros)
+      ),
       colour = if_else(
-        siniestros > mean(range(siniestros)),
+        participacion_zona > mean(range(participacion_zona)),
         "white",
         "#001219"
       )
     ),
-    size = 3.5
+    size = 3.5,
+    lineheight = 0.9
   ) +
   scale_colour_identity() +
   scale_fill_gradient(
     low = "#94D2BD",
     high = "#005F73",
-    labels = label_comma(big.mark = ".", decimal.mark = ",")
+    labels = label_percent(accuracy = 1, suffix = " %")
   ) +
   labs(
     title = "Siniestros de tr\u00e1nsito por zona y clase",
-    subtitle = "Ecuador, 2025",
+    subtitle = str_c(
+      "Participaci\u00f3n de cada clase en los siniestros de su zona, ",
+      "Ecuador, 2025"
+    ),
     x = "Zona",
     y = "Clase de siniestro",
-    fill = "Siniestros",
+    fill = "Participaci\u00f3n en la zona",
     caption = "Fuente: INEC, microdatos abiertos. Dato provisional."
   ) +
   theme_article +
