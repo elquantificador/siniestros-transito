@@ -1,0 +1,9 @@
+indicador,valor,year,data_status,source_series
+siniestros,20346,2025,provisional,INEC microdatos abiertos
+fallecidos,2354,2025,provisional,INEC microdatos abiertos
+lesionados,17932,2025,provisional,INEC microdatos abiertos
+siniestros_con_fallecidos,2094,2025,provisional,INEC microdatos abiertos
+siniestros_zona_urbana,13240,2025,provisional,INEC microdatos abiertos
+siniestros_sin_hora,1126,2025,provisional,INEC microdatos abiertos
+siniestros_domingo_con_hora,3665,2025,provisional,INEC microdatos abiertos
+siniestros_domingo_madrugada,1227,2025,provisional,INEC microdatos abiertos

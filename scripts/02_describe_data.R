@@ -173,6 +173,47 @@ distribucion_zona_clase_2025 <-
   ) |>
   arrange(zone, desc(siniestros))
 
+# INEC leaves the hour blank for some records; shares use records with hour.
+distribucion_hora_2025 <-
+  siniestros_2025 |>
+  filter(!is.na(hour)) |>
+  summarise(
+    siniestros = n(),
+    siniestros_domingo = sum(day == 7L),
+    .by = hour
+  ) |>
+  complete(
+    hour = 0:23,
+    fill = list(siniestros = 0L, siniestros_domingo = 0L)
+  ) |>
+  mutate(
+    participacion = siniestros / sum(siniestros),
+    participacion_domingo = siniestros_domingo / sum(siniestros_domingo),
+    year = latest_year,
+    data_status = estado_dato_2025,
+    source_series = serie_fuente_2025
+  ) |>
+  arrange(hour)
+
+indicadores_2025 <-
+  siniestros_2025 |>
+  summarise(
+    siniestros = n(),
+    fallecidos = sum(num_fallecido),
+    lesionados = sum(num_lesionado),
+    siniestros_con_fallecidos = sum(num_fallecido > 0),
+    siniestros_zona_urbana = sum(zone == "Urbana"),
+    siniestros_sin_hora = sum(is.na(hour)),
+    siniestros_domingo_con_hora = sum(day == 7L & !is.na(hour)),
+    siniestros_domingo_madrugada = sum(day == 7L & hour <= 6, na.rm = TRUE)
+  ) |>
+  pivot_longer(everything(), names_to = "indicador", values_to = "valor") |>
+  mutate(
+    year = latest_year,
+    data_status = estado_dato_2025,
+    source_series = serie_fuente_2025
+  )
+
 # 3. Build figures ----
 
 totales_nacionales_largos <-
@@ -346,6 +387,14 @@ write_csv(
   distribucion_zona_clase_2025,
   file.path(tables_path, "distribucion_zona_clase_2025.csv")
 )
+write_csv(
+  distribucion_hora_2025,
+  file.path(tables_path, "distribucion_horas_2025.csv")
+)
+write_csv(
+  indicadores_2025,
+  file.path(tables_path, "indicadores_2025.csv")
+)
 
 saveRDS(
   list(
@@ -353,7 +402,9 @@ saveRDS(
     tasas_promedio_provinciales = tasas_promedio_provinciales,
     distribucion_causa_2025 = distribucion_causa_2025,
     distribucion_dia_2025 = distribucion_dia_2025,
-    distribucion_zona_clase_2025 = distribucion_zona_clase_2025
+    distribucion_zona_clase_2025 = distribucion_zona_clase_2025,
+    distribucion_hora_2025 = distribucion_hora_2025,
+    indicadores_2025 = indicadores_2025
   ),
   file.path(tables_path, "tablas_descriptivas_2016_2025.rds")
 )
