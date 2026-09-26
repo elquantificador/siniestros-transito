@@ -5,12 +5,11 @@ date: "2026-09-26"
 output:
   html_document:
     toc: false
-knitr:
-  opts_chunk:
-    echo: false
-    warning: false
-    message: false
 ---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
 
 ## Propósito y alcance
 
@@ -44,7 +43,7 @@ provisionales según la publicación de INEC.
 
 ## Anexo: totales nacionales
 
-```{r resultados, message=FALSE}
+```{r resultados}
 library(readr)
 library(knitr)
 
@@ -52,10 +51,15 @@ totales_nacionales <- read_csv(
   "../output/tables/totales_nacionales_2016_2025.csv",
   col_types = cols(year = col_character())
 )
+totales_nacionales$data_status <- c(
+  definitive = "Definitivo",
+  semi_definitive = "Semidefinitivo",
+  provisional = "Provisional"
+)[totales_nacionales$data_status]
 
 kable(
   totales_nacionales,
-  caption = "Totales nacionales publicados por INEC",
+  caption = "Totales nacionales publicados por el INEC",
   col.names = c(
     "A\u00f1o",
     "Estado del dato",
