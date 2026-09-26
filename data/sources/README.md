@@ -1,7 +1,10 @@
 # Fuentes de datos
 
 Este directorio documenta las descargas oficiales usadas para reconstruir el
-artículo. Los archivos originales están en `data/raw/` y no se versionan.
+artículo. Los archivos originales están en `data/raw/` y no se versionan. El
+descargador crea copias de trabajo con nombres estables en
+`data/intermediate/normalized_inputs/`; esas copias tampoco se versionan y se
+pueden reproducir desde los ZIP originales.
 
 ## Cobertura disponible
 
@@ -9,6 +12,9 @@ artículo. Los archivos originales están en `data/raw/` y no se versionan.
   provincial de siniestros, fallecidos y lesionados de 2016 a 2025.
 - Las bases abiertas de 2022 a 2025 permiten calcular siniestros, fallecidos,
   lesionados, clase, causa, zona, provincia, cantón, mes, día y hora.
+- Las bases SPSS de 2023 a 2025 proporcionan las etiquetas oficiales para los
+  códigos de zona, clase y causa. El proceso usa la etiqueta 2025 para dejar
+  una clasificación común y conserva el valor publicado en columnas `*_source`.
 - Las proyecciones revisadas de población contienen población total por
   provincia y año. Los valores provinciales corresponden al 30 de junio.
 

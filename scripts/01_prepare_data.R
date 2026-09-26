@@ -2,7 +2,8 @@
 # Prepare traffic-crash data for the Ecuador article
 # Author: Daniel Sanchez
 # Purpose: Prepare the official provincial series, recent records, and
-#   population denominators from INEC source files downloaded to data/raw.
+#   population denominators from INEC source files downloaded to data/raw and
+#   normalized for analysis in data/intermediate/normalized_inputs.
 # Inputs:  INEC traffic-crash tabulations and microdata; INEC population
 #   projections, revision 2024
 # Outputs: Three CSV files in data/intermediate
@@ -11,6 +12,7 @@
 # 0. Setup ----
 
 library(dplyr)
+library(haven)
 library(janitor)
 library(openxlsx2)
 library(purrr)
@@ -27,25 +29,13 @@ population_file <-
     population_directory,
     "Tabulado_provincial_edad_simple_1990-2035_rev2024.xlsx"
   )
-siniestros_2022_file <-
-  file.path(
-    "data/raw/siniestros_ivt_2022",
-    "2022_SINIESTROS_IIITRIMESTRE_DATOS ABIERTOS",
-    "siniestros_2022.csv"
-  )
-siniestros_2023_file <-
-  file.path(
-    "data/raw/siniestros_ivt_2023",
-    "2023_SINIESTROS_IVTRIMESTRE_DATOS ABIERTOS",
-    "siniestros_2023.csv"
-  )
-siniestros_2024_file <-
-  file.path(
-    "data/raw/siniestros_ivt_2024",
-    "2024_SINIESTROS_IVTRIMESTRE_DATOS ABIERTOS",
-    "siniestros_2024.csv"
-  )
-siniestros_2025_file <- "data/raw/siniestros_ivt_2025/siniestros_2025.xlsx"
+normalized_inputs_path <- "data/intermediate/normalized_inputs"
+siniestros_2022_file <- file.path(normalized_inputs_path, "siniestros_2022.csv")
+siniestros_2023_file <- file.path(normalized_inputs_path, "siniestros_2023.csv")
+siniestros_2024_file <- file.path(normalized_inputs_path, "siniestros_2024.csv")
+siniestros_2025_file <-
+  file.path(normalized_inputs_path, "siniestros_2025.xlsx")
+spss_2025_file <- file.path(normalized_inputs_path, "siniestros_2025.sav")
 intermediate_path <- "data/intermediate"
 
 dir.create(intermediate_path, recursive = TRUE, showWarnings = FALSE)
@@ -96,12 +86,68 @@ province_names <-
       ))
   )
 
+normalise_text <- function(x) {
+  x |>
+    str_to_upper() |>
+    str_squish() |>
+    str_replace_all(c(
+      "Á" = "A",
+      "É" = "E",
+      "Í" = "I",
+      "Ñ" = "N",
+      "Ó" = "O",
+      "Ú" = "U",
+      "Ü" = "U"
+    ))
+}
+
 # 1. Read inputs ----
 
 message("Reading INEC traffic-crash and population source files")
 
 history_workbook <- wb_load(history_file)
 population_workbook <- wb_load(population_file)
+
+# The 2025 SPSS file contains INEC's official labels for the shared codes.
+siniestros_2025_spss <- read_sav(spss_2025_file)
+
+category_labels <-
+  c("ZONA", "CLASE", "CAUSA") |>
+  map_dfr(
+    \(variable) {
+      labels <- attr(siniestros_2025_spss[[variable]], "labels")
+
+      tibble(
+        variable = recode(
+          variable,
+          "ZONA" = "zone",
+          "CLASE" = "class",
+          "CAUSA" = "cause"
+        ),
+        source_value = as.character(unname(labels)),
+        label = names(labels)
+      )
+    }
+  )
+
+category_lookup <-
+  bind_rows(
+    crossing(year = 2023:2025, category_labels),
+    category_labels |>
+      transmute(
+        year = 2022L,
+        variable,
+        source_value = normalise_text(label),
+        label
+      ) |>
+      mutate(
+        source_value = if_else(
+          variable == "class" & source_value == "OTRAS CLASES",
+          "OTROS",
+          source_value
+        )
+      )
+  )
 
 population_sheets <-
   tibble(sheet_name = wb_get_sheet_names(population_workbook)) |>
@@ -280,7 +326,8 @@ siniestros_historia_provincial <-
     year = as.integer(year),
     metric,
     value = as.integer(value),
-    data_status
+    data_status,
+    source_series = "INEC tabulado provincial 11"
   ) |>
   arrange(province, year, metric)
 
@@ -331,7 +378,7 @@ siniestros_recientes_codigos <-
     unmatched = c("error", "drop")
   )
 
-siniestros_recientes <-
+siniestros_con_provincia <-
   bind_rows(siniestros_2022_preparados, siniestros_recientes_codigos) |>
   mutate(
     month = recode(
@@ -394,27 +441,79 @@ siniestros_recientes <-
       "6" = 6L,
       "7" = 7L
     ),
-    canton = if_else(
-      str_detect(canton, "^\\d+$"),
+    record_id = row_number(),
+    canton_source = canton,
+    canton_code = if_else(
+      year >= 2023L & str_detect(canton, "^\\d+$"),
       str_pad(canton, width = 4, side = "left", pad = "0"),
-      str_to_title(canton)
+      NA_character_
+    ),
+    canton_name = if_else(year == 2022L, str_to_title(canton), NA_character_),
+    zone_source = zona,
+    class_source = clase,
+    cause_source = causa
+  )
+
+category_values <-
+  siniestros_con_provincia |>
+  select(record_id, year, zone_source, class_source, cause_source) |>
+  pivot_longer(
+    cols = ends_with("_source"),
+    names_to = "variable",
+    names_pattern = "(.*)_source",
+    values_to = "source_value"
+  ) |>
+  mutate(
+    source_value = if_else(
+      year == 2022L,
+      normalise_text(source_value),
+      source_value
     )
+  ) |>
+  inner_join(
+    category_lookup,
+    by = join_by(year, variable, source_value),
+    relationship = "many-to-one",
+    multiple = "error",
+    unmatched = c("error", "drop")
+  ) |>
+  select(record_id, variable, label) |>
+  pivot_wider(names_from = variable, values_from = label)
+
+siniestros_recientes <-
+  siniestros_con_provincia |>
+  inner_join(
+    category_values,
+    by = join_by(record_id),
+    relationship = "one-to-one",
+    multiple = "error",
+    unmatched = "error"
   ) |>
   transmute(
     year,
     province,
-    canton,
+    canton_source,
+    canton_code,
+    canton_name,
     month,
     day,
     hour = parse_number(hora),
-    zone = zona,
-    class = clase,
-    cause = causa,
+    zone,
+    class,
+    cause,
+    zone_source,
+    class_source,
+    cause_source,
     num_fallecido = parse_number(num_fallecido),
     num_lesionado = parse_number(num_lesionado),
-    total_victimas = parse_number(total_victimas)
+    total_victimas = parse_number(total_victimas),
+    data_status = case_when(
+      year <= 2023L ~ "semi_definitive",
+      TRUE ~ "provisional"
+    ),
+    source_series = "INEC microdatos abiertos"
   ) |>
-  arrange(year, province, month, day, hour, canton)
+  arrange(year, province, month, day, hour, canton_code, canton_name)
 
 # 4. Prepare population denominators ----
 
@@ -495,6 +594,11 @@ write_csv(
 write_csv(
   siniestros_recientes,
   file.path(intermediate_path, "siniestros_recientes_2022_2025.csv")
+)
+
+write_csv(
+  category_lookup,
+  file.path(intermediate_path, "siniestros_category_crosswalk_2022_2025.csv")
 )
 
 write_csv(
