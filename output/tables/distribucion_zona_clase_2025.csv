@@ -1,0 +1,17 @@
+zone,class,siniestros,participacion_total,participacion_zona,year,data_status,source_series
+Rural,Choques,3162,0.15541138307283986,0.4449760765550239,2025,provisional,INEC microdatos abiertos
+Rural,Pérdida de pista,1475,0.07249582227464858,0.20757106670419365,2025,provisional,INEC microdatos abiertos
+Rural,Atropellos,797,0.03917231888331859,0.11215873909372362,2025,provisional,INEC microdatos abiertos
+Rural,Estrellamientos,742,0.03646908483239949,0.10441880101322826,2025,provisional,INEC microdatos abiertos
+Rural,Otras clases,270,0.013270421704511943,0.037996059667886294,2025,provisional,INEC microdatos abiertos
+Rural,Rozamientos,270,0.013270421704511943,0.037996059667886294,2025,provisional,INEC microdatos abiertos
+Rural,Caída de pasajeros,231,0.011353583013860219,0.032507739938080496,2025,provisional,INEC microdatos abiertos
+Rural,Volcamientos,159,0.007814803892657034,0.022375457359977483,2025,provisional,INEC microdatos abiertos
+Urbana,Choques,6265,0.3079229332546938,0.47318731117824775,2025,provisional,INEC microdatos abiertos
+Urbana,Atropellos,1979,0.09726727612307087,0.14947129909365559,2025,provisional,INEC microdatos abiertos
+Urbana,Pérdida de pista,1763,0.08665093875946132,0.1331570996978852,2025,provisional,INEC microdatos abiertos
+Urbana,Estrellamientos,1692,0.08316130934827484,0.12779456193353475,2025,provisional,INEC microdatos abiertos
+Urbana,Otras clases,653,0.03209476064091222,0.0493202416918429,2025,provisional,INEC microdatos abiertos
+Urbana,Rozamientos,494,0.024279956748255185,0.03731117824773414,2025,provisional,INEC microdatos abiertos
+Urbana,Caída de pasajeros,236,0.011599331563943773,0.01782477341389728,2025,provisional,INEC microdatos abiertos
+Urbana,Volcamientos,158,0.0077656541826403224,0.011933534743202417,2025,provisional,INEC microdatos abiertos

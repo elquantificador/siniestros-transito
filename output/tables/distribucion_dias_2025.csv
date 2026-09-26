@@ -1,0 +1,8 @@
+day,siniestros,dia_semana,participacion,year,data_status,source_series
+1,2450,Lunes,0.1204167895409417,2025,provisional,INEC microdatos abiertos
+2,2326,Martes,0.11432222549886956,2025,provisional,INEC microdatos abiertos
+3,2469,Miércoles,0.12135063403125922,2025,provisional,INEC microdatos abiertos
+4,2594,Jueves,0.1274943477833481,2025,provisional,INEC microdatos abiertos
+5,2927,Viernes,0.1438612012189128,2025,provisional,INEC microdatos abiertos
+6,3695,Sábado,0.1816081785117468,2025,provisional,INEC microdatos abiertos
+7,3885,Domingo,0.19094662341492186,2025,provisional,INEC microdatos abiertos

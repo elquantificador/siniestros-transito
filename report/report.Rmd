@@ -1,7 +1,7 @@
 ---
-title: "Una mirada integral a los siniestros de tránsito en Ecuador"
-author: "Carolina Espinosa Espinoza"
-date: "2024-01"
+title: "Reproducción de los siniestros de tránsito en Ecuador"
+author: "Carolina Espinosa Espinoza y El Quantificador"
+date: "2026-09-26"
 output:
   html_document:
     toc: false
@@ -11,6 +11,59 @@ knitr:
     warning: false
     message: false
 ---
+
+## Propósito y alcance
+
+Este cuaderno conserva el artículo de Carolina Espinosa Espinoza y documenta
+la actualización reproducible con los datos más recientes disponibles de INEC.
+El texto original permanece debajo, sin reemplazar sus cifras ni sus gráficos.
+
+La fuente actual permite reconstruir la serie de siniestros, fallecidos y
+lesionados desde 2016; las tasas provinciales con las proyecciones de población
+revisadas; y las distribuciones de 2025 por causa, día, zona y clase. No permite
+actualizar las secciones de sexo, edad o tipo de vehículo.
+
+## Flujo de trabajo
+
+Desde la raíz del repositorio, ejecutar:
+
+```text
+Rscript scripts/00_download_inec_inputs.R
+Rscript scripts/01_prepare_data.R
+Rscript scripts/02_describe_data.R
+```
+
+Los dos primeros scripts descargan y preparan los archivos. El tercero crea
+las tablas y figuras usadas en esta reproducción. Los datos de 2024 y 2025 son
+provisionales según la publicación de INEC.
+
+## Resultados actualizados
+
+```{r resultados, message=FALSE}
+library(readr)
+library(knitr)
+
+totales_nacionales <- read_csv(
+  "../output/tables/totales_nacionales_2016_2025.csv",
+  show_col_types = FALSE
+)
+
+kable(totales_nacionales, caption = "Totales nacionales publicados por INEC")
+```
+
+```{r figura-totales, fig.cap="Siniestros, fallecidos y lesionados en Ecuador, 2016-2025.", out.width="100%"}
+knitr::include_graphics("../output/figures/totales_nacionales_2016_2025.png")
+```
+
+```{r figura-tasas, fig.cap="Tasa promedio anual de fallecidos por siniestros de tránsito, por provincia, 2016-2025.", out.width="100%"}
+knitr::include_graphics("../output/figures/tasas_fallecidos_provinciales_2016_2025.png")
+```
+
+```{r figura-causas, fig.cap="Siniestros por causa registrada en Ecuador, 2025.", out.width="100%"}
+knitr::include_graphics("../output/figures/distribucion_causas_2025.png")
+```
+
+## Borrador original recuperado
 
 ```{r articulo_recuperado, child="../article/Accidentes-de-transito.md"}
 ```
