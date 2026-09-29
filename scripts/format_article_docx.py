@@ -87,7 +87,7 @@ def format_document(input_path: Path, output_path: Path) -> None:
         title_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
     document.core_properties.title = title_paragraph.text if title_paragraph else ""
-    document.core_properties.author = "Carolina Espinosa Espinoza; El Quantificador"
+    document.core_properties.author = "Carolina Espinosa; El Quantificador"
 
     for paragraph in document.paragraphs:
         text = paragraph.text.strip()

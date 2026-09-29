@@ -1,6 +1,6 @@
 ---
 title: "Reproducción de los siniestros de tránsito en Ecuador"
-author: "Carolina Espinosa Espinoza y El Quantificador"
+author: "Carolina Espinosa y El Quantificador"
 date: "2026-09-26"
 output:
   html_document:

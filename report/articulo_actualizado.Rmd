@@ -92,7 +92,7 @@ perdida_pista <- "pista$"
 
 # Una Mirada Integral a los Siniestros de Tránsito en Ecuador
 
-Por Carolina Espinosa Espinoza. El Quantificador, septiembre de
+Por Carolina Espinosa. El Quantificador, septiembre de
 2026.
 
 *Este artículo examina cómo cambiaron los siniestros, los fallecidos y los
@@ -402,18 +402,12 @@ provinciales de esos años pueden diferir de otras publicaciones. El estado del
 dato se presenta aquí como una nota metodológica y no como una categoría del
 gráfico.
 
-### 4. Cálculo de la tasa provincial
+### 4. Clasificación de las causas
 
-La tasa provincial es el promedio simple de las tasas anuales de 2016 a 2025.
-En provincias con poca población, como Galápagos, la tasa anual varía mucho de
-un año a otro, por lo que su promedio debe leerse con cautela.
-
-### 5. Clasificación de las causas
-
-La causa no se infiere a partir de las demás variables del análisis: se toma de
-la categoría consignada en el registro administrativo y publicada por el INEC.
-Cada siniestro se cuenta una vez según la causa registrada. El código que
-descarga los datos y produce las cifras y los gráficos está disponible en el
+La causa de cada siniestro se toma tal como aparece en el registro
+administrativo publicado por el INEC; no se infiere a partir de otras
+variables. Cada siniestro se cuenta una sola vez, según su causa registrada. El
+código que descarga los datos y produce las cifras y los gráficos está en el
 repositorio del proyecto.
 
 ## Referencias
