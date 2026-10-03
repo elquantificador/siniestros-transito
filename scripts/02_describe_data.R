@@ -3,7 +3,9 @@
 # Author: Daniel Sanchez
 # Purpose: Produce article-ready descriptive tables and figures from the
 #   prepared INEC provincial series and recent traffic-crash records.
-# Inputs:  Prepared provincial history, population, and recent-record CSVs
+# Inputs:  Prepared provincial history, population, and recent-record CSVs;
+#   INEC MGN 2026 sectors and DPA 2020 provinces from
+#   00_download_province_boundaries.R
 # Outputs: Descriptive CSV and RDS tables; PNG and PDF figures
 # ============================================================
 
@@ -12,9 +14,11 @@
 library(dplyr)
 library(forcats)
 library(ggplot2)
+library(ggrepel)
 library(purrr)
 library(readr)
 library(scales)
+library(sf)
 library(stringr)
 library(tidyr)
 
@@ -22,12 +26,38 @@ history_file <- "data/intermediate/siniestros_historia_provincial_2016_2025.csv"
 national_file <- "data/intermediate/siniestros_historia_nacional_2016_2025.csv"
 population_file <- "data/intermediate/poblacion_provincial_2016_2025.csv"
 recent_file <- "data/intermediate/siniestros_recientes_2022_2025.csv"
+sectors_path <- "data/raw/mgn_2026_sectores"
+dpa_2020_file <- "data/raw/limites_provinciales_dpa_2020.geojson"
 tables_path <- "output/tables"
 figures_path <- "output/figures"
 rate_multiplier <- 100000
 analysis_start_year <- 2016L
 analysis_end_year <- 2025L
 latest_year <- 2025L
+
+# Map settings in metres; the map is drawn in UTM zone 17S (EPSG:32717).
+map_crs <- 32717
+sliver_buffer <- 30
+simplify_tolerance <- 800
+galapagos_gap <- 90000
+galapagos_frame_margin <- 25000
+map_rate_breaks <- c(6, 9, 12, 15)
+
+# INEC DPA province codes, with the spelling used by the INEC tabulations.
+province_codes <- tibble(
+  province_code = c(
+    "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12",
+    "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24"
+  ),
+  province = c(
+    "Azuay", "Bolívar", "Cañar", "Carchi", "Cotopaxi",
+    "Chimborazo", "El Oro", "Esmeraldas", "Guayas", "Imbabura", "Loja",
+    "Los Ríos", "Manabí", "Morona Santiago", "Napo", "Pastaza",
+    "Pichincha", "Tungurahua", "Zamora Chinchipe", "Galápagos",
+    "Sucumbíos", "Orellana", "Santo Domingo de los Tsáchilas",
+    "Santa Elena"
+  )
+)
 
 dir.create(tables_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(figures_path, recursive = TRUE, showWarnings = FALSE)
@@ -62,6 +92,12 @@ siniestros_historia <- read_csv(history_file, show_col_types = FALSE)
 siniestros_nacionales <- read_csv(national_file, show_col_types = FALSE)
 poblacion_provincial <- read_csv(population_file, show_col_types = FALSE)
 siniestros_recientes <- read_csv(recent_file, show_col_types = FALSE)
+sectores_mgn <-
+  list.files(sectors_path, pattern = "\\.geojson$", full.names = TRUE) |>
+  map(\(page_file) st_read(page_file, quiet = TRUE)) |>
+  list_rbind() |>
+  st_as_sf()
+provincias_dpa <- st_read(dpa_2020_file, quiet = TRUE)
 
 # 2. Prepare descriptive tables ----
 
@@ -113,14 +149,91 @@ tasas_promedio_provinciales <-
     source_series = first(source_series),
     .by = province
   ) |>
-  arrange(desc(tasa_promedio_anual_100_mil)) |>
+  arrange(desc(tasa_promedio_anual_100_mil))
+
+# MGN 2026 sector codes start with the two-digit DPA province code. The
+# small outward-inward buffer closes sliver gaps left between sectors.
+provincias_mgn <-
+  sectores_mgn |>
+  st_transform(map_crs) |>
+  st_make_valid() |>
+  mutate(province_code = str_sub(sec, 1, 2)) |>
+  summarise(across(geometry, st_union), .by = province_code) |>
+  st_buffer(sliver_buffer) |>
+  st_buffer(-sliver_buffer)
+
+# Code 90 is INEC's undelimited zone; it belongs to no province, so it is
+# drawn as a neutral area rather than joined to a rate.
+zona_no_delimitada <-
+  provincias_mgn |>
+  filter(province_code == "90") |>
+  st_simplify(preserveTopology = TRUE, dTolerance = simplify_tolerance)
+
+# MGN 2026 sectors omit uninhabited Galapagos islands, so Galapagos comes
+# from the INEC DPA 2020 provincial polygon.
+galapagos_dpa <-
+  provincias_dpa |>
+  filter(provincia == "20") |>
+  st_transform(map_crs) |>
+  select(province_code = provincia)
+
+mapa_tasas <-
+  provincias_mgn |>
+  filter(!province_code %in% c("20", "90")) |>
+  bind_rows(galapagos_dpa) |>
+  inner_join(
+    province_codes,
+    by = join_by(province_code),
+    relationship = "one-to-one",
+    unmatched = "error"
+  ) |>
+  inner_join(
+    tasas_promedio_provinciales |>
+      select(province, tasa_promedio_anual_100_mil),
+    by = join_by(province),
+    relationship = "one-to-one",
+    unmatched = "error"
+  ) |>
+  st_simplify(preserveTopology = TRUE, dTolerance = simplify_tolerance)
+
+# Galapagos sits about 1.000 km offshore; it is moved next to the coast so
+# the mainland keeps a readable size, and framed to mark the relocation.
+mapa_continente <- filter(mapa_tasas, province != "Galápagos")
+mapa_galapagos <- filter(mapa_tasas, province == "Galápagos")
+
+desplazamiento_galapagos <- c(
+  st_bbox(mapa_continente)[["xmin"]] - galapagos_gap -
+    st_bbox(mapa_galapagos)[["xmax"]],
+  0
+)
+
+mapa_galapagos <-
+  mapa_galapagos |>
   mutate(
-    provincia_destacada = province == first(province),
-    etiqueta_tasa = label_number(
-      accuracy = 0.1,
-      big.mark = ".",
-      decimal.mark = ","
-    )(tasa_promedio_anual_100_mil)
+    geometry = (geometry + desplazamiento_galapagos) |>
+      st_set_crs(st_crs(mapa_tasas))
+  )
+
+marco_galapagos <-
+  mapa_galapagos |>
+  st_bbox() |>
+  st_as_sfc() |>
+  st_buffer(
+    galapagos_frame_margin,
+    joinStyle = "MITRE",
+    mitreLimit = 2
+  )
+
+# Short names keep labels inside the map; the table keeps INEC names.
+mapa_tasas <-
+  bind_rows(mapa_continente, mapa_galapagos) |>
+  mutate(
+    etiqueta_provincia = recode(
+      province,
+      "Santo Domingo de los Tsáchilas" = "Santo Domingo",
+      "Morona Santiago" = "Morona\nSantiago",
+      "Zamora Chinchipe" = "Zamora\nChinchipe"
+    )
   )
 
 siniestros_2025 <-
@@ -321,48 +434,72 @@ figura_totales_nacionales <-
   theme_article +
   theme(plot.margin = margin(6, 82, 6, 16))
 
+# The map uses larger text than the other figures because it is read at
+# 84% of the page width and the reviewer found the earlier labels too small.
 figura_tasas_provinciales <-
-  ggplot(
-    tasas_promedio_provinciales,
-    aes(
-      x = tasa_promedio_anual_100_mil,
-      y = fct_reorder(province, tasa_promedio_anual_100_mil)
+  ggplot(mapa_tasas) +
+  geom_sf(
+    data = zona_no_delimitada,
+    fill = "grey88",
+    colour = "white",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    aes(fill = tasa_promedio_anual_100_mil),
+    colour = "white",
+    linewidth = 0.3
+  ) +
+  geom_sf(
+    data = marco_galapagos,
+    fill = NA,
+    colour = "grey55",
+    linewidth = 0.4
+  ) +
+  geom_text_repel(
+    aes(label = etiqueta_provincia, geometry = geometry),
+    stat = "sf_coordinates",
+    size = 3.8,
+    family = "sans",
+    colour = "grey10",
+    lineheight = 0.85,
+    bg.colour = "white",
+    bg.r = 0.12,
+    min.segment.length = 0.3,
+    segment.colour = "grey35",
+    segment.size = 0.3,
+    box.padding = 0.2,
+    point.padding = 0,
+    max.overlaps = Inf,
+    seed = 42
+  ) +
+  scale_fill_fermenter(
+    palette = "Reds",
+    direction = 1,
+    breaks = map_rate_breaks,
+    labels = label_number(accuracy = 1, big.mark = ".", decimal.mark = ",")
+  ) +
+  guides(
+    fill = guide_coloursteps(
+      title.position = "top",
+      title.hjust = 0.5,
+      even.steps = TRUE
     )
   ) +
-  geom_segment(
-    aes(
-      x = 0,
-      xend = tasa_promedio_anual_100_mil,
-      yend = fct_reorder(province, tasa_promedio_anual_100_mil)
-    ),
-    colour = "#B8D0E0",
-    linewidth = 0.8
-  ) +
-  geom_point(aes(colour = provincia_destacada), size = 2.5) +
-  geom_text(
-    aes(label = etiqueta_tasa),
-    hjust = -0.1,
-    size = 2.4,
-    colour = "grey20"
-  ) +
-  scale_x_continuous(
-    labels = label_number(
-      accuracy = 0.1,
-      big.mark = ".",
-      decimal.mark = ","
-    ),
-    expand = expansion(mult = c(0, 0.16))
-  ) +
-  scale_colour_manual(
-    values = c("FALSE" = "#6FA6D3", "TRUE" = "#C83C3C"),
-    guide = "none"
-  ) +
-  coord_cartesian(clip = "off") +
   labs(
-    x = "Fallecidos por cada 100.000 habitantes",
+    fill = "Fallecidos por cada 100.000 habitantes",
+    x = NULL,
     y = NULL
   ) +
-  theme_article
+  theme_void(base_size = 13, base_family = "sans") +
+  theme(
+    legend.position = "bottom",
+    legend.title = element_text(size = 12.5, colour = "grey15"),
+    legend.text = element_text(size = 12, colour = "grey20"),
+    legend.key.width = unit(2.6, "cm"),
+    legend.key.height = unit(0.45, "cm"),
+    plot.margin = margin(4, 4, 4, 4),
+    plot.background = element_rect(fill = "white", colour = NA)
+  )
 
 # Figure labels fix two INEC labels; the tables keep the official wording.
 figura_causas_2025 <-

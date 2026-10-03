@@ -6,7 +6,8 @@
 #   stable copies for analysis are written to data/intermediate.
 #   Extraction requires Python 3 (standard library only); set INEC_PYTHON
 #   to choose the interpreter.
-# Inputs:  Official INEC URLs for traffic crashes and population projections
+# Inputs:  Official INEC URLs for traffic crashes (2016-2025, including the
+#   pre-2022 transport-yearbook archives) and population projections
 # Outputs: Official INEC files in data/raw and stable analysis copies.
 # ============================================================
 
@@ -92,6 +93,38 @@ population_bulletin_url <- paste0(
   population_base_url,
   "/Boletin_tecnico_proy_rev2024.pdf"
 )
+
+# Before 2022, crash microdata were published inside the transport yearbook
+# (ANET) open-data archives, under a different folder for 2016 and 2017.
+
+yearbook_base_url <- paste0(
+  "https://www.ecuadorencifras.gob.ec/documentos/datos/",
+  "Estadisticas_Economicas/Estadisticas_Transporte"
+)
+yearbook_2016_url <- paste0(
+  yearbook_base_url,
+  "/bdd_estad_transporte_2016_CSV.zip"
+)
+yearbook_2017_url <- paste0(
+  yearbook_base_url,
+  "/DATOS_ABIERTOS_TRANSPORTES_2017.zip"
+)
+yearbook_2018_url <- paste0(
+  traffic_base_url,
+  "/2018/2018_ANET_DATOS_ABIERTOS.zip"
+)
+yearbook_2019_url <- paste0(
+  traffic_base_url,
+  "/2019/2019_ANET_DATOS_ABIERTOS.zip"
+)
+yearbook_2020_url <- paste0(
+  traffic_base_url,
+  "/2020/2020_ANET_DATOS_ABIERTOS.zip"
+)
+siniestros_2021_url <- paste0(
+  traffic_base_url,
+  "/2021/2021_SINIESTROS_DATOS_ABIERTOS.zip"
+)
 population_methodology_url <- paste0(
   population_base_url,
   "/Metodologia_proyecciones_vf.pdf"
@@ -155,6 +188,30 @@ population_bulletin_file <- file.path(
 population_methodology_file <- file.path(
   raw_directory,
   "proyecciones_poblacion_revision_2024_metodologia.pdf"
+)
+yearbook_2016_zip <- file.path(
+  raw_directory,
+  "2016_transporte_datos_abiertos.zip"
+)
+yearbook_2017_zip <- file.path(
+  raw_directory,
+  "2017_transporte_datos_abiertos.zip"
+)
+yearbook_2018_zip <- file.path(
+  raw_directory,
+  "2018_transporte_datos_abiertos.zip"
+)
+yearbook_2019_zip <- file.path(
+  raw_directory,
+  "2019_transporte_datos_abiertos.zip"
+)
+yearbook_2020_zip <- file.path(
+  raw_directory,
+  "2020_transporte_datos_abiertos.zip"
+)
+siniestros_2021_zip <- file.path(
+  raw_directory,
+  "2021_siniestros_datos_abiertos.zip"
 )
 
 population_directory <- file.path(
@@ -439,6 +496,30 @@ if (!file.exists(population_bulletin_file)) {
 
 if (!file.exists(population_methodology_file)) {
   download_inec_file(population_methodology_url, population_methodology_file)
+}
+
+if (!file.exists(yearbook_2016_zip)) {
+  download_inec_file(yearbook_2016_url, yearbook_2016_zip)
+}
+
+if (!file.exists(yearbook_2017_zip)) {
+  download_inec_file(yearbook_2017_url, yearbook_2017_zip)
+}
+
+if (!file.exists(yearbook_2018_zip)) {
+  download_inec_file(yearbook_2018_url, yearbook_2018_zip)
+}
+
+if (!file.exists(yearbook_2019_zip)) {
+  download_inec_file(yearbook_2019_url, yearbook_2019_zip)
+}
+
+if (!file.exists(yearbook_2020_zip)) {
+  download_inec_file(yearbook_2020_url, yearbook_2020_zip)
+}
+
+if (!file.exists(siniestros_2021_zip)) {
+  download_inec_file(siniestros_2021_url, siniestros_2021_zip)
 }
 
 # 2. Extract official source files ----
