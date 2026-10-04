@@ -39,27 +39,32 @@ corrigieron ni validaron sus cifras.
 
 ## Estado actual
 
-La primera preparación de datos está lista y se ejecuta en este orden:
+Para preparar los datos, las tablas y las figuras del artículo, ejecute estos
+comandos en orden:
 
 ```text
 Rscript scripts/00_download_inec_inputs.R
+Rscript scripts/00_download_province_boundaries.R
 Rscript scripts/01_prepare_data.R
 Rscript scripts/02_describe_data.R
+Rscript scripts/03_describe_severity.R
 ```
 
 El primer script descarga los archivos originales de INEC a `data/raw/`. Para
 evitar que nombres inconsistentes dentro de los ZIP afecten al análisis, deja
 copias de trabajo con nombres estables en `data/intermediate/normalized_inputs/`.
-El segundo script produce una serie provincial de 2016 a 2025, los microdatos
-de 2022 a 2025 y los denominadores provinciales de población. El tercero
-escribe las tablas descriptivas en `output/tables/` y las figuras en
-`output/figures/`.
+El segundo script descarga los límites provinciales del INEC que usa el mapa.
+El tercero prepara la serie provincial de 2016 a 2025, los microdatos de 2022 a
+2025 y las cifras provinciales de población. El cuarto escribe las tablas en
+`output/tables/` y las figuras en `output/figures/`. El quinto usa los registros
+de siniestros de 2016 a 2025 para escribir la tabla de gravedad en
+`output/tables/`.
 
 ### Requisitos
 
-- R con los paquetes dplyr, forcats, ggplot2, haven, janitor, openxlsx2,
-  purrr, ragg, readr, scales, stringr, tibble, tidyr y zip. El reporte
-  requiere además knitr y rmarkdown.
+- R con los paquetes dplyr, forcats, ggplot2, ggrepel, haven, janitor,
+  jsonlite, openxlsx2, purrr, ragg, readr, scales, sf, stringr, tibble, tidyr
+  y zip. El reporte requiere además knitr y rmarkdown.
 - Python 3, solo con la biblioteca estándar, para extraer los datos de los ZIP
   de INEC. El descargador busca `python3` y `python` (y `py -3` en Windows);
   para usar otro intérprete, defina la variable de entorno `INEC_PYTHON` con
