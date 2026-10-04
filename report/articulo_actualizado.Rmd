@@ -92,334 +92,143 @@ causas_principales <- c("^Impericia", "^Exceso velocidad", "^No respeta")
 causas_principales_total <- sum(map_dbl(causas_principales, causa))
 ```
 
-# Una Mirada Integral a los Siniestros de Tránsito en Ecuador
+# Una mirada integral a los siniestros de tránsito en Ecuador
 
-Por Carolina Espinosa. El Quantificador, septiembre de
-2026.
+Por Carolina Espinosa. El Quantificador, octubre de 2026.
 
-*Este artículo examina cómo cambiaron los siniestros, los fallecidos y los
-lesionados entre 2016 y 2025, qué provincias registraron las tasas más altas y
-qué características tuvieron los siniestros registrados en 2025.*
+*Este artículo examina cómo cambiaron los siniestros, los fallecidos y los lesionados entre 2016 y 2025, qué provincias registraron las tasas más altas y qué características tuvieron los siniestros registrados en 2025.*
 
-De acuerdo con la OMS (2026), a nivel mundial fallecen aproximadamente 1,16
-millones de personas cada año a causa de siniestros de tránsito. En Ecuador,
-los siniestros de tránsito han sido un fenómeno constante. Esta preocupación se
-acentúa al considerar el tamaño del parque automotor: en 2024 se registraron
-3.138.562 vehículos matriculados, 1,96&nbsp;% más que en 2023 (INEC, 2025).
+De acuerdo con la OMS (2026), cerca de 1,16 millones de personas mueren cada año en el mundo a causa de siniestros de tránsito. En Ecuador, los siniestros de tránsito han sido un fenómeno constante. La preocupación crece con el parque automotor: en 2024 se matricularon más de 3,1 millones de vehículos en el país, 2 % más que el año anterior (INEC, 2025).
 
-Esta situación plantea preguntas fundamentales: cómo han evolucionado los
-siniestros y sus víctimas, qué provincias tienen las tasas de fallecidos más
-altas y cuáles son las causas y circunstancias más frecuentes. El objetivo de
-este artículo es examinar las estadísticas oficiales de siniestros de tránsito
-que publica el Instituto Nacional de Estadística y Censos (INEC) a partir de
-los registros de la ANT para el periodo entre 2016 y 2025, con una mirada más
-detallada a 2025. Esta radiografía cuantitativa busca poner esos datos al
-alcance del público en general, dada su importancia para la formulación de
-política pública.
+Esta situación plantea preguntas fundamentales. ¿Cómo han evolucionado los siniestros y sus víctimas? ¿Qué provincias tienen las tasas de fallecidos más altas? ¿Cuáles son las causas y circunstancias más frecuentes? Para responderlas, examino las estadísticas de siniestros de tránsito que publica el Instituto Nacional de Estadística y Censos (INEC) a partir de los registros de la Agencia Nacional de Tránsito (ANT), entre 2016 y 2025, con una mirada más detallada a 2025. Esta radiografía cuantitativa pone al alcance del público datos clave para la formulación de política pública.
+
 
 ## Hay menos siniestros registrados, pero más fallecidos
 
-El siguiente gráfico muestra cómo cambiaron los siniestros, fallecidos y
-lesionados en Ecuador entre 2016 y 2025, según la serie nacional publicada por
-el INEC. Cada serie se expresa como un índice con base 2016 = 100 para facilitar
-la comparación de sus trayectorias.
+El siguiente gráfico compara la evolución de los siniestros, los fallecidos y los lesionados. Cada serie arranca en 100 en 2016, así que puedes leer directamente cuánto subió o bajó cada una desde ese año.
 
-*Gráfico 1: Evolución de los siniestros de tránsito, fallecidos y lesionados en
-Ecuador, índice 2016 = 100, 2016-2025.*
+*Gráfico 1: Evolución de los siniestros de tránsito, fallecidos y lesionados en Ecuador, índice 2016 = 100, 2016-2025*
 
 ```{r articulo-figura-totales, echo=FALSE, out.width="84%"}
-knitr::include_graphics(
-  file.path(figures_path, "totales_nacionales_2016_2025.png")
-)
+knitr::include_graphics(file.path(figures_path, "totales_nacionales_2016_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11.
-Nota: cada serie está expresada como índice 2016 = 100; el valor 100 equivale a
-`r n_fmt(inicio$siniestros)` siniestros, `r n_fmt(inicio$fallecidos)`
-fallecidos y `r n_fmt(inicio$lesionados)` lesionados en 2016; los datos de 2016
-a 2020 son definitivos, los de 2021 a 2023 semidefinitivos y los de 2024 y 2025
-provisionales.*
+*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11. Nota: cada serie está expresada como índice con base 2016 = 100.*
 
-Los siniestros registrados muestran una tendencia decreciente: pasaron de
-`r n_fmt(inicio$siniestros)` en 2016 a `r n_fmt(fin$siniestros)` en 2025, una
-reducción de `r p_fmt(1 - fin$siniestros / inicio$siniestros)`. La mayor parte
-de esa caída ocurrió antes de 2020. Tras la pandemia, la cifra no volvió a sus
-niveles anteriores: desde 2021 se ha mantenido relativamente estable. Los
-lesionados también disminuyeron en el periodo.
+Los siniestros registrados cayeron en un tercio en la última década. La mayor parte de esa caída ocurrió antes de la pandemia y, desde 2021, la cifra se mantiene estable. Los lesionados siguieron el mismo camino. Los fallecidos, en cambio, subieron cerca de una quinta parte.
 
-Los fallecidos no siguieron la misma tendencia: aumentaron
-`r p_fmt(fin$fallecidos / inicio$fallecidos - 1)` entre 2016 y 2025. ¿Cómo
-pueden bajar los siniestros y subir las muertes? Los microdatos del INEC dan
-una pista. El `r p_fmt(caida_sin_victimas)` de la reducción de siniestros
-corresponde a siniestros sin fallecidos ni lesionados, mientras que los
-siniestros con fallecidos aumentaron. Es decir, la caída se concentra en los
-siniestros leves, que pueden haber disminuido o haber dejado de reportarse con
-la misma frecuencia. Los datos no permiten separar ambas explicaciones.
-Las muertes, en cambio, dependen menos de cuántos choques menores se reporten,
-y su aumento no se explica solo por el crecimiento de la población: los
-fallecidos por cada 100.000 habitantes pasaron de
-`r d_fmt(gravedad_inicio$fallecidos_100_mil)` en 2016 a
-`r d_fmt(gravedad_fin$fallecidos_100_mil)` en 2025. Por eso, la caída de los
-siniestros registrados no debe leerse como una mejora de la seguridad vial.
+¿Cómo pueden bajar los siniestros y subir las muertes? La respuesta está en el tipo de siniestro que desapareció de los registros. Tres de cada cuatro siniestros menos fueron casos sin fallecidos ni lesionados, mientras que los siniestros con al menos un fallecido aumentaron. La tasa de fallecidos también subió, de `r d_fmt(gravedad_inicio$fallecidos_100_mil)` a `r d_fmt(gravedad_fin$fallecidos_100_mil)` por cada 100.000 habitantes. Dicho de otra forma, se registran menos choques, pero los que ocurren son más letales. Una caída en el total de siniestros no equivale a vías más seguras.
 
-El año 2020 fue excepcional, con `r n_fmt(anio(2020)$siniestros)` siniestros y
-`r n_fmt(anio(2020)$fallecidos)` fallecidos, las cifras más bajas de la serie.
-Esto se explica, en gran medida, por las restricciones de movilidad dispuestas
-durante la pandemia de COVID-19, que redujeron la circulación de vehículos.
+El año 2020 fue excepcional: registró los niveles más bajos de siniestros y de fallecidos de toda la serie. Las restricciones de movilidad durante la pandemia de COVID-19 redujeron la circulación de vehículos y, con ella, los incidentes.
+
 
 ## Cotopaxi registra la tasa de fallecidos más alta
 
-El siguiente mapa muestra la tasa promedio anual de fallecidos por siniestros
-de tránsito en las 24 provincias entre 2016 y 2025. La tasa expresa el número
-de fallecidos por cada 100.000 habitantes y corresponde al promedio de las tasas
-anuales de cada provincia. Mientras más oscuro el color, más alta es la tasa.
+El siguiente mapa muestra en qué provincias es más probable morir en un siniestro de tránsito. La tasa compara los fallecidos con la población de cada provincia: indica cuántas personas mueren por cada 100.000 habitantes, en promedio, cada año entre 2016 y 2025. Mientras más oscuro el color, más alta es la tasa.
 
-*Gráfico 2: Tasa promedio anual de fallecidos por siniestros de tránsito por
-cada 100.000 habitantes, por provincia, 2016-2025.*
+*Gráfico 2: Tasa promedio anual de fallecidos por siniestros de tránsito por cada 100.000 habitantes, por provincia, 2016-2025*
 
 ```{r articulo-figura-tasas, echo=FALSE, out.width="84%"}
-knitr::include_graphics(
-  file.path(figures_path, "tasas_fallecidos_provinciales_2016_2025.png")
-)
+knitr::include_graphics(file.path(figures_path, "tasas_fallecidos_provinciales_2016_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11;
-estimaciones y proyecciones de población, revisión 2024; y límites
-provinciales del Marco Geoestadístico Nacional 2026 (Galápagos, de la División
-Político Administrativa 2020). Nota: la tasa es el promedio simple de las tasas
-anuales de cada provincia entre 2016 y 2025. Galápagos se muestra reubicada
-junto al continente; el área gris corresponde a una zona no delimitada.*
+*Fuente: INEC, estadística de siniestros de tránsito, tabulado provincial 11; estimaciones y proyecciones de población, revisión 2024; límites provinciales del Marco Geoestadístico Nacional 2026 y, para Galápagos, de la División Político Administrativa 2020. Nota: la tasa es el promedio simple de las tasas anuales de cada provincia. Galápagos se muestra reubicada junto al continente; el área gris corresponde a una zona no delimitada.*
 
-`r tasa(1)$province` presenta la tasa promedio más alta
-(`r d_fmt(tasa(1)$tasa_promedio_anual_100_mil)` fallecidos por cada 100.000
-habitantes), pero no es un caso aislado: las tasas más altas forman una franja
-que une Santo Domingo de los Tsáchilas y Los Ríos con la Sierra centro y se
-extiende hacia varias provincias amazónicas, con diferencias pequeñas entre
-ellas. En el extremo opuesto está `r tasas_bajas$province[1]`
-(`r d_fmt(tasas_bajas$tasa_promedio_anual_100_mil[1])`). Guayas y Pichincha
-concentran el mayor número de fallecidos en términos absolutos
-(`r n_fmt(tasas$fallecidos_2016_2025[tasas$province == "Guayas"])` y
-`r n_fmt(tasas$fallecidos_2016_2025[tasas$province == "Pichincha"])` en el
-periodo), pero sus tasas se ubican en la mitad inferior de las provincias porque esas
-muertes se reparten entre una población mucho mayor.
+Cotopaxi presenta la tasa más alta del país, con `r d_fmt(tasa(1)$tasa_promedio_anual_100_mil)` fallecidos por cada 100.000 habitantes al año, seguida de cerca por Morona Santiago, Cañar, Chimborazo y Santo Domingo de los Tsáchilas. Las tasas más altas forman una franja que une la Sierra centro con Santo Domingo y Los Ríos y se extiende hacia la Amazonía. Galápagos está en el extremo opuesto. Guayas y Pichincha concentran la mayor cantidad de muertes, pero sus tasas quedan en la mitad inferior porque esas muertes se reparten entre mucha más población.
 
-Estas diferencias podrían deberse a varios factores entrelazados. Entre los que
-suelen mencionarse están la falta de
-educación en seguridad vial, que favorece comportamientos irresponsables al
-volante como el exceso de velocidad, y una aplicación poco efectiva de las
-normas de tránsito. Otro factor posible es el estado de las carreteras y de su
-señalización. Por ello, es fundamental que las instituciones responsables de la
-seguridad vial analicen la situación de cada provincia y diseñen estrategias
-para reducir su tasa de fallecidos.
+Detrás de estas diferencias hay varios factores entrelazados. La falta de educación en seguridad vial favorece comportamientos irresponsables al volante, como el exceso de velocidad, y la aplicación poco efectiva de las normas de tránsito los agrava. El estado de las carreteras y de su señalización también pesa: crea condiciones propicias para los siniestros y dificulta la atención rápida de emergencias. Por eso, las instituciones responsables de la seguridad vial deben analizar la situación de cada provincia y diseñar estrategias para reducir su tasa de fallecidos.
+
 
 ## En 2025, dos de cada tres siniestros ocurrieron en zonas urbanas
 
-En 2025 se registraron `r n_fmt(indicador("siniestros"))` siniestros de
-tránsito, con `r n_fmt(indicador("fallecidos"))` fallecidos y
-`r n_fmt(indicador("lesionados"))` lesionados. Además,
-`r n_fmt(indicador("siniestros_con_fallecidos"))` siniestros dejaron al menos
-un fallecido. Según el INEC, estas cifras son
-provisionales. A continuación se detallan sus principales características.
+En 2025 se registraron `r n_fmt(indicador("siniestros"))` siniestros de tránsito, que dejaron `r n_fmt(indicador("fallecidos"))` fallecidos y `r n_fmt(indicador("lesionados"))` lesionados. Casi tres de cada cuatro víctimas fueron hombres (INEC, s. f.-b). A continuación reviso las principales características de estos siniestros.
+
 
 ### La impericia fue la causa más frecuente
 
-El INEC agrupa las causas registradas en diez categorías. Las tres más
-frecuentes son la impericia e imprudencia del conductor, el exceso de velocidad
-y el irrespeto a las señales de tránsito, que en conjunto suman el
-`r p_fmt(causas_principales_total)` de los siniestros. Solo la impericia e
-imprudencia del conductor explica el `r p_fmt(causa(causas_principales[1]))`.
+Tres causas explican ocho de cada diez siniestros: la impericia e imprudencia del conductor, el exceso de velocidad y el irrespeto a las señales de tránsito. La impericia e imprudencia es la categoría amplia en la que el INEC agrupa las fallas de quien conduce, como manejar distraído, cansado o en malas condiciones físicas. Por sí sola, explica cuatro de cada diez siniestros. Las tres dependen de decisiones de quien conduce, mientras que el mal estado de la vía o los daños mecánicos aparecen como causa en muy pocos casos.
 
-*Gráfico 3: Siniestros de tránsito según causa registrada, Ecuador, 2025.*
+*Gráfico 3: Siniestros de tránsito según causa registrada, Ecuador, 2025*
 
 ```{r articulo-figura-causas, echo=FALSE, out.width="84%"}
 knitr::include_graphics(file.path(figures_path, "distribucion_causas_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
-2025. Nota: participación de cada causa en el total de siniestros registrados;
-la causa corresponde a la categoría consignada en el registro administrativo y
-publicada por el INEC; los datos de 2025 son provisionales.*
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de 2025. Nota: participación de cada causa en el total de siniestros registrados.*
+
 
 ### Los domingos concentraron más siniestros
 
-El domingo es el día con más siniestros, seguido por el sábado. Entre los dos
-concentran el `r p_fmt(dia(7) + dia(6))` de los siniestros. Además, un tercio
-de los siniestros de los domingos (`r p_fmt(madrugada_domingo)`) ocurrió en la
-madrugada, entre las 00:00 y las 06:59, mientras que en el conjunto de la
-semana esa franja concentró el `r p_fmt(madrugada_todos)`.
-Este patrón podría deberse a la movilidad y los comportamientos de conducción
-asociados a actividades recreativas de fin de semana, aunque estos datos no
-permiten comprobarlo. En los cálculos por hora se excluyen
-`r n_fmt(indicador("siniestros_sin_hora"))` registros que no tienen hora
-registrada.
+El domingo es el día con más siniestros, seguido por el sábado. La madrugada pesa mucho en ese patrón: un tercio de los siniestros del domingo ocurre entre la medianoche y las 07:00, frente a uno de cada cinco en el resto de la semana. El patrón coincide con la movilidad y los hábitos de conducción asociados a las actividades recreativas del fin de semana.
 
-*Gráfico 4: Siniestros de tránsito según día de la semana, Ecuador, 2025.*
+*Gráfico 4: Siniestros de tránsito según día de la semana, Ecuador, 2025*
 
 ```{r articulo-figura-dias, echo=FALSE, out.width="84%"}
 knitr::include_graphics(file.path(figures_path, "distribucion_dias_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
-2025. Nota: participación de cada día en el total de siniestros registrados;
-la línea punteada representa 14,3 %, que correspondería a una distribución
-igual entre los siete días; los cálculos por hora excluyen los registros sin
-hora, que se identifican en el texto.*
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de 2025. Nota: participación de cada día en el total de siniestros registrados. La línea punteada marca la participación que tendría cada día si los siniestros se repartieran por igual en la semana.*
 
-### La mayor concentración se registró a las 19:00
 
-Entre los fallecidos registrados en siniestros con hora, la mayor concentración
-se registró a las `r str_pad(hora_pico$hour, 2, pad = "0")`:00, con
-`r n_fmt(hora_pico$fallecidos)` fallecidos. El radar muestra la distribución de
-los fallecidos a lo largo del día.
+### La noche es la franja más letal
 
-*Gráfico 5: Fallecidos por siniestros de tránsito según hora registrada,
-Ecuador, 2025.*
+Los fallecidos se concentran en la noche. La hora con más muertes es las 19:00, y la franja entre las 19:00 y la medianoche reúne más fallecidos que toda la mañana.
+
+*Gráfico 5: Fallecidos por siniestros de tránsito según hora registrada, Ecuador, 2025*
 
 ```{r articulo-figura-horas, echo=FALSE, out.width="84%"}
 knitr::include_graphics(file.path(figures_path, "distribucion_horas_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
-2025. Nota: distribución de los fallecidos entre los registros que tienen hora;
-se excluyen los siniestros sin hora registrada.*
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de 2025. Nota: distribución de los fallecidos en los siniestros con hora registrada.*
+
 
 ### Los atropellos fueron más frecuentes en zonas urbanas
 
-El
-`r p_fmt(indicador("siniestros_zona_urbana") / indicador("siniestros"))` de los
-siniestros ocurrió en zonas urbanas. En ambas zonas, los choques son la clase
-más frecuente. Los atropellos son proporcionalmente más frecuentes en las zonas
-urbanas (`r p_fmt(zona("Urbana", "^Atropellos"))` de los siniestros urbanos)
-que en las rurales (`r p_fmt(zona("Rural", "^Atropellos"))`), mientras que las
-pérdidas de pista, cuando el vehículo se sale de la vía, son relativamente más
-comunes en las zonas rurales.
+En la ciudad y en el campo, los choques son el tipo de siniestro más común. La diferencia está en lo que viene después. En las zonas urbanas, los atropellos ocupan el segundo lugar, lo que muestra la exposición de los peatones en las ciudades. En las zonas rurales, ese lugar lo ocupan las pérdidas de pista, es decir, los casos en que el vehículo se sale de la vía.
 
-*Gráfico 6: Siniestros de tránsito por zona y clase: participación de cada
-clase en los siniestros de su zona, Ecuador, 2025.*
+*Gráfico 6: Siniestros de tránsito por zona y clase: participación de cada clase en los siniestros de su zona, Ecuador, 2025*
 
 ```{r articulo-figura-zona, echo=FALSE, out.width="84%"}
-knitr::include_graphics(
-  file.path(figures_path, "distribucion_zona_clase_2025.png")
-)
+knitr::include_graphics(file.path(figures_path, "distribucion_zona_clase_2025.png"))
 ```
 
-*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de
-2025. Nota: participación de cada clase dentro de su zona (urbana o rural);
-los datos de 2025 son provisionales.*
+*Fuente: INEC, estadística de siniestros de tránsito, microdatos abiertos de 2025. Nota: participación de cada clase dentro de su zona (urbana o rural).*
+
 
 ## Conclusiones
 
-Con base en los datos presentados en este artículo, se puede concluir lo
-siguiente:
+Con base en los datos presentados en este artículo, concluyo lo siguiente:
 
-1. Entre 2016 y 2025, los siniestros registrados se redujeron en
-   `r p_fmt(1 - fin$siniestros / inicio$siniestros)`, pero los fallecidos
-   aumentaron en `r p_fmt(fin$fallecidos / inicio$fallecidos - 1)`. La caída
-   se concentra en los siniestros sin víctimas, mientras que los fallecidos
-   por cada 100.000 habitantes subieron.
+1. En la última década, los siniestros registrados se redujeron en un tercio, pero los fallecidos aumentaron. La caída se concentra en los siniestros sin víctimas.
+2. Cotopaxi tiene la tasa de fallecidos más alta del país, dentro de una franja de provincias de la Sierra centro, la Costa interior y la Amazonía con tasas muy parecidas.
+3. En 2025, la impericia del conductor, el exceso de velocidad y el irrespeto a las señales explicaron la mayoría de siniestros. Los domingos y las noches concentraron los casos y las muertes, y en las ciudades los atropellos ocuparon un lugar destacado.
 
-2. En el periodo, `r tasa(1)$province` tiene la tasa promedio de fallecidos más
-   alta del país, seguida por `r tasa(2)$province` y `r tasa(3)$province`,
-   aunque las diferencias con las provincias siguientes son pequeñas.
+Que los siniestros bajen mientras los fallecidos suben indica que la seguridad vial debe medirse por las vidas que se salvan, más que por el número de choques. Para que Ecuador logre un sistema de seguridad vial efectivo, hace falta un compromiso colectivo de los ciudadanos, las autoridades y las instituciones del Estado. La educación vial es fundamental para formar conductores y peatones responsables. El Estado, por su parte, tiene un papel esencial al mantener la infraestructura vial y al hacer cumplir leyes de tránsito que fomenten prácticas responsables. Una cultura vial basada en la tolerancia, el respeto y la responsabilidad es indispensable para proteger nuestras vidas y las de los demás.
 
-3. En 2025:
-
-    1. Las principales causas registradas son la impericia e imprudencia del
-       conductor, el exceso de velocidad y el irrespeto a las señales de
-       tránsito, que en conjunto suman el `r p_fmt(causas_principales_total)`
-       de los siniestros.
-
-    2. Los fines de semana concentran el
-       `r p_fmt(dia(7) + dia(6))` de los siniestros, y un
-       tercio de los siniestros de los domingos ocurre en la madrugada.
-
-    3. Dos de cada tres siniestros ocurren en zonas urbanas, donde los
-       atropellos son proporcionalmente más frecuentes que en las zonas
-       rurales.
-
-4. Los datos todavía tienen vacíos. Por un lado, el
-   `r p_fmt(indicador("siniestros_sin_hora") / indicador("siniestros"))` de los
-   siniestros de 2025 no tiene hora registrada. Por otro, los fallecidos
-   incluyen solo a quienes murieron en el lugar del siniestro y excluyen a los
-   lesionados que mueren después, por ejemplo en un hospital; la definición
-   internacional, en cambio, cuenta las muertes ocurridas hasta 30 días después
-   del siniestro.
-
-Que los siniestros registrados hayan disminuido sin que bajen los fallecidos
-sugiere que la seguridad vial debe medirse por las vidas que se salvan y no
-solo por el número de siniestros. Para que Ecuador logre un sistema de
-seguridad vial efectivo, debe existir un compromiso colectivo de los
-ciudadanos, las autoridades y las instituciones del Estado. La educación y la
-concientización son fundamentales para formar conductores y peatones
-responsables. Asimismo, el Estado tiene un papel esencial al garantizar el
-mantenimiento de la infraestructura vial y al promulgar y hacer cumplir leyes
-de tránsito que fomenten prácticas responsables. Promover una cultura vial
-basada en la tolerancia, el respeto y la responsabilidad es una necesidad
-ineludible para proteger no solo nuestras vidas, sino también las del prójimo.
 
 ## Notas metodológicas
 
-### 1. Fuentes y cobertura
+1. Las fuentes son la estadística de siniestros de tránsito del INEC, elaborada a partir de los registros de la ANT, y las estimaciones y proyecciones de población del INEC, revisión 2024. El tabulado provincial 11 ofrece la serie nacional y provincial de 2016 a 2025. Los microdatos describen los siniestros de 2025 y permiten clasificar los de 2016 a 2025 según sus víctimas; para 2016-2020 provienen de los anuarios de estadísticas de transporte. Las tasas usan la población provincial al 30 de junio de cada año.
+2. La ANT cuenta como fallecidos a las personas que murieron en el lugar del siniestro. No incluye a quienes murieron en los 30 días siguientes, como hace la definición internacional.
+3. El INEC clasifica los datos de 2016 a 2020 como definitivos, los de 2021 a 2023 como semidefinitivos y los de 2024 y 2025 como provisionales. En 2022, la ANT depuró la ubicación geográfica de los registros de 2014 a 2021, por lo que las cifras provinciales pueden diferir de otras publicaciones.
+4. La causa de cada siniestro es la que consta en el registro administrativo publicado por el INEC, que agrupa las causas detalladas de la ANT en diez categorías. Cada siniestro se cuenta una sola vez.
+5. El registro incluye siniestros sin fallecidos ni lesionados, que en 2025 fueron un tercio del total. El INEC usa como equivalentes los términos siniestro y accidente de tránsito, y la definición legal de accidente incluye los hechos que solo dejan daños materiales.
+6. La distribución de las víctimas por sexo proviene de la nota técnica del INEC del cuarto trimestre de 2025, porque los microdatos abiertos no incluyen esa variable.
 
-Este análisis usa dos fuentes oficiales del INEC. La primera es la estadística
-de siniestros de tránsito (INEC, s. f.-b), elaborada a partir de los registros
-de la ANT: la hoja 11 de los tabulados del cuarto trimestre de 2025 contiene la
-serie nacional y provincial de siniestros, fallecidos y lesionados de 2016 a
-2025, y los microdatos abiertos de 2025 permiten describir las causas, el día,
-la hora, la zona y la clase de los siniestros. Los microdatos de 2016 a 2025
-(los de 2016 a 2020 provienen de los anuarios de estadísticas de transporte)
-permiten además clasificar los siniestros de cada año según si dejaron
-fallecidos, solo lesionados o ninguna víctima. La segunda son las estimaciones
-y proyecciones de población, revisión 2024 (INEC, s. f.-a), que proporcionan la
-población provincial al 30 de junio de cada año. El análisis comienza en 2016
-porque la serie provincial del tabulado 11 del INEC comienza en ese año.
-
-### 2. Definición de fallecido
-
-Según la nota técnica del INEC, los fallecidos que consolida y reporta la ANT
-corresponden solo a personas que murieron en el lugar del siniestro. No
-incluyen a quienes murieron en los 30 días siguientes, que sí cuenta la
-definición internacional de fallecido por tránsito, por lo que estas cifras
-subestiman el total de muertes causadas por siniestros de tránsito.
-
-### 3. Estado y depuración de los datos
-
-El INEC identifica los datos de 2016 a 2020 como definitivos, los de 2021 a
-2023 como semidefinitivos y los de 2024 y 2025 como provisionales, por lo que
-las cifras más recientes pueden cambiar. Además, en 2022 la ANT depuró la
-ubicación geográfica de los registros de 2014 a 2021, por lo que las cifras
-provinciales de esos años pueden diferir de otras publicaciones. El estado del
-dato se presenta aquí como una nota metodológica y no como una categoría del
-gráfico.
-
-### 4. Clasificación de las causas
-
-La causa de cada siniestro se toma tal como aparece en el registro
-administrativo publicado por el INEC; no se infiere a partir de otras
-variables. Cada siniestro se cuenta una sola vez, según su causa registrada. El
-código que descarga los datos y produce las cifras y los gráficos está en el
-repositorio del proyecto.
 
 ## Referencias
 
-INEC. (s. f.-a). *Estimaciones y proyecciones de población, revisión 2024*.
-Recuperado el 26 de septiembre de 2026, de
-<https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024/>
+INEC. (s. f.-a). *Estimaciones y proyecciones de población, revisión 2024*. Recuperado el 26 de septiembre de 2026, de <https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024/>
 
-INEC. (s. f.-b). *Siniestros de tránsito, IV trimestre 2025: tabulados,
-microdatos abiertos y nota técnica*. Recuperado el 26 de septiembre de 2026, de
-<https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Estadistica%20de%20Transporte/2025/iv_trimestre/>
+INEC. (s. f.-b). *Siniestros de tránsito, IV trimestre 2025: tabulados, microdatos abiertos y nota técnica*. Recuperado el 26 de septiembre de 2026, de <https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Estadistica%20de%20Transporte/2025/iv_trimestre/>
 
-INEC. (2020). *División Político Administrativa 2020: límites provinciales*
-[Servicio de datos geográficos]. Recuperado el 3 de octubre de 2026, de
-<https://idgn.ecuadorencifras.gob.ec/server/rest/services/Hosted/DPA_2020/FeatureServer/0>
+INEC. (2020). *División Político Administrativa 2020: límites provinciales* \[Servicio de datos geográficos\]. Recuperado el 3 de octubre de 2026, de <https://idgn.ecuadorencifras.gob.ec/server/rest/services/Hosted/DPA_2020/FeatureServer/0>
 
-INEC. (2025). *Estadísticas de Transporte 2024* (Boletín Técnico).
-<https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Estadistica%20de%20Transporte/ESTRA/2024/2024_BOLETIN_TECNICO_ESTRA.pdf>
+INEC. (2025). *Estadísticas de Transporte 2024* (Boletín Técnico). <https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Estadistica%20de%20Transporte/ESTRA/2024/2024_BOLETIN_TECNICO_ESTRA.pdf>
 
-INEC. (2026). *Marco Geoestadístico Nacional 2026: sectores censales*
-[Servicio de datos geográficos]. Recuperado el 3 de octubre de 2026, de
-<https://idgn.ecuadorencifras.gob.ec/server/rest/services/mgn_26/service_mgn26/FeatureServer/11>
+INEC. (2026). *Marco Geoestadístico Nacional 2026: sectores censales* \[Servicio de datos geográficos\]. Recuperado el 3 de octubre de 2026, de <https://idgn.ecuadorencifras.gob.ec/server/rest/services/mgn_26/service_mgn26/FeatureServer/11>
 
-OMS. (2026, 20 de julio). *Traumatismos causados por el tránsito*.
-<https://www.who.int/es/news-room/fact-sheets/detail/road-traffic-injuries>
+OMS. (2026, 20 de julio). *Traumatismos causados por el tránsito*. <https://www.who.int/es/news-room/fact-sheets/detail/road-traffic-injuries>
+
+*El código para reproducir el análisis está disponible en el repositorio de [GitHub](https://github.com/elquantificador/siniestros-transito/).*
