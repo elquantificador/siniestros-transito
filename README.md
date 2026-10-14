@@ -48,6 +48,7 @@ Rscript scripts/00_download_province_boundaries.R
 Rscript scripts/01_prepare_data.R
 Rscript scripts/02_describe_data.R
 Rscript scripts/03_describe_severity.R
+Rscript scripts/04_companion_chart.R
 ```
 
 El primer script descarga los archivos originales de INEC a `data/raw/`. Para
@@ -58,7 +59,7 @@ El tercero prepara la serie provincial de 2016 a 2025, los microdatos de 2022 a
 2025 y las cifras provinciales de población. El cuarto escribe las tablas en
 `output/tables/` y las figuras en `output/figures/`. El quinto usa los registros
 de siniestros de 2016 a 2025 para escribir la tabla de gravedad en
-`output/tables/`.
+`output/tables/`. El sexto genera un gráfico comparativo independiente en PNG, PDF y SVG a partir de la tabla de totales nacionales.
 
 ### Requisitos
 
