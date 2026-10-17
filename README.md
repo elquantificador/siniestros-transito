@@ -129,3 +129,17 @@ Git, así que conviene renderizarlos solo cuando cambie el contenido.
 El borrador recuperado se conserva sin cambios como referencia editorial. La
 versión actualizada no incluye las secciones de sexo, edad y tipo de vehículo,
 porque los datos abiertos del INEC no contienen esas variables.
+
+
+## Licencias y cómo citar
+
+- **Código:** [MIT](LICENSE).
+- **Texto, figuras y tablas:** [CC BY-NC 4.0](LICENSE-content).
+- **Datos de terceros:** conservan los términos de su fuente
+  ([aviso](DATA-NOTICE.md)).
+- **Nombre y logotipos:** todos los derechos reservados.
+
+Las cifras y resultados pueden citarse libremente. Menciona a los autores y a
+El Quantificador (LIDE) y enlaza la publicación original. Los usos comerciales
+de gráficos, tablas o texto requieren autorización previa:
+elquantificador@laboratoriolide.org. Ver también `CITATION.cff`.
