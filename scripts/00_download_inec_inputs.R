@@ -358,8 +358,11 @@ extract_inec_zip <- function(
     paste0(source_id, ".complete")
   )
 
-  if (!file.exists(completion_file) && !is.null(expected_file) &&
-        file.exists(expected_file)) {
+  if (
+    !file.exists(completion_file) &&
+      !is.null(expected_file) &&
+      file.exists(expected_file)
+  ) {
     file.create(completion_file)
   }
 

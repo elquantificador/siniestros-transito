@@ -22,6 +22,9 @@ library(sf)
 library(stringr)
 library(tidyr)
 
+# Province codes and name variants shared with 01_prepare_data.R.
+source("scripts/functions/province_codes.R", encoding = "UTF-8")
+
 history_file <- "data/intermediate/siniestros_historia_provincial_2016_2025.csv"
 national_file <- "data/intermediate/siniestros_historia_nacional_2016_2025.csv"
 population_file <- "data/intermediate/poblacion_provincial_2016_2025.csv"
@@ -43,46 +46,38 @@ galapagos_gap <- 90000
 galapagos_frame_margin <- 25000
 map_rate_breaks <- c(6, 9, 12, 15)
 
-# INEC DPA province codes, with the spelling used by the INEC tabulations.
-province_codes <- tibble(
-  province_code = c(
-    "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12",
-    "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24"
-  ),
-  province = c(
-    "Azuay", "Bolívar", "Cañar", "Carchi", "Cotopaxi",
-    "Chimborazo", "El Oro", "Esmeraldas", "Guayas", "Imbabura", "Loja",
-    "Los Ríos", "Manabí", "Morona Santiago", "Napo", "Pastaza",
-    "Pichincha", "Tungurahua", "Zamora Chinchipe", "Galápagos",
-    "Sucumbíos", "Orellana", "Santo Domingo de los Tsáchilas",
-    "Santa Elena"
-  )
-)
+# The map joins on the DPA code and labels with the tabulation spelling.
+province_codes <-
+  province_codes |>
+  select(province_code, province)
 
 dir.create(tables_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(figures_path, recursive = TRUE, showWarnings = FALSE)
 
-theme_article <-
-  theme_classic(base_size = 9, base_family = "sans") +
-  theme(
-    axis.text = element_text(colour = "grey20", size = 7.5),
-    axis.title.x = element_text(
-      size = 7,
-      margin = margin(t = 8),
-      hjust = 0
-    ),
-    axis.title.y = element_text(
-      size = 7,
-      margin = margin(r = 6),
-      hjust = 0.5
-    ),
-    axis.line = element_line(colour = "grey60"),
-    legend.position = "none",
-    panel.grid = element_blank(),
-    plot.margin = margin(6, 36, 6, 16),
-    strip.background = element_blank(),
-    strip.text = element_text(colour = "grey20", size = 8, face = "bold")
-  )
+# base_size is 9 rather than the usual 14 because the figures are read at
+# 84% of a web article's column width, where larger text crowds the panel.
+theme_article <- function(base_size = 9) {
+  theme_classic(base_size = base_size, base_family = "sans") +
+    theme(
+      axis.text = element_text(colour = "grey20", size = 7.5),
+      axis.title.x = element_text(
+        size = 7,
+        margin = margin(t = 8),
+        hjust = 0
+      ),
+      axis.title.y = element_text(
+        size = 7,
+        margin = margin(r = 6),
+        hjust = 0.5
+      ),
+      axis.line = element_line(colour = "grey60"),
+      legend.position = "none",
+      panel.grid = element_blank(),
+      plot.margin = margin(6, 36, 6, 16),
+      strip.background = element_blank(),
+      strip.text = element_text(colour = "grey20", size = 8, face = "bold")
+    )
+}
 
 # 1. Read inputs ----
 
@@ -139,12 +134,14 @@ tasas_anuales_provinciales <-
   ) |>
   mutate(tasa_fallecidos_100_mil = fallecidos / population * rate_multiplier)
 
+# Every province-year is present and complete (01_prepare_data.R checks
+# this), so a missing value here would be an error, not something to skip.
 tasas_promedio_provinciales <-
   tasas_anuales_provinciales |>
   summarise(
-    tasa_promedio_anual_100_mil = mean(tasa_fallecidos_100_mil, na.rm = TRUE),
-    fallecidos_2016_2025 = sum(fallecidos, na.rm = TRUE),
-    poblacion_promedio_anual = mean(population, na.rm = TRUE),
+    tasa_promedio_anual_100_mil = mean(tasa_fallecidos_100_mil, na.rm = FALSE),
+    fallecidos_2016_2025 = sum(fallecidos, na.rm = FALSE),
+    poblacion_promedio_anual = mean(population, na.rm = FALSE),
     estados_dato = str_flatten(sort(unique(data_status)), collapse = "; "),
     source_series = first(source_series),
     .by = province
@@ -228,11 +225,15 @@ marco_galapagos <-
 mapa_tasas <-
   bind_rows(mapa_continente, mapa_galapagos) |>
   mutate(
-    etiqueta_provincia = recode(
+    etiqueta_provincia = recode_values(
       province,
-      "Santo Domingo de los Tsáchilas" = "Santo Domingo",
-      "Morona Santiago" = "Morona\nSantiago",
-      "Zamora Chinchipe" = "Zamora\nChinchipe"
+      from = list(
+        "Santo Domingo de los Tsáchilas",
+        "Morona Santiago",
+        "Zamora Chinchipe"
+      ),
+      to = list("Santo Domingo", "Morona\nSantiago", "Zamora\nChinchipe"),
+      default = province
     )
   )
 
@@ -275,17 +276,7 @@ distribucion_dia_2025 <-
   siniestros_2025 |>
   count(day, name = "siniestros") |>
   mutate(
-    dia_semana = recode(
-      as.character(day),
-      "1" = "Lunes",
-      "2" = "Martes",
-      "3" = "Mi\u00e9rcoles",
-      "4" = "Jueves",
-      "5" = "Viernes",
-      "6" = "S\u00e1bado",
-      "7" = "Domingo"
-    ),
-    dia_semana = factor(dia_semana, levels = orden_dias),
+    dia_semana = factor(orden_dias[day], levels = orden_dias),
     participacion = siniestros / sum(siniestros, na.rm = TRUE),
     year = latest_year,
     data_status = estado_dato_2025,
@@ -361,11 +352,11 @@ totales_nacionales_largos <-
     values_to = "total"
   ) |>
   mutate(
-    indicador = recode(
+    indicador = recode_values(
       indicador,
-      "siniestros" = "Siniestros",
-      "fallecidos" = "Fallecidos",
-      "lesionados" = "Lesionados"
+      from = list("siniestros", "fallecidos", "lesionados"),
+      to = list("Siniestros", "Fallecidos", "Lesionados"),
+      unmatched = "error"
     ),
     indicador = factor(
       indicador,
@@ -431,7 +422,7 @@ figura_totales_nacionales <-
     y = "\u00cdndice (2016 = 100)"
   ) +
   coord_cartesian(clip = "off") +
-  theme_article +
+  theme_article() +
   theme(plot.margin = margin(6, 82, 6, 16))
 
 # The map uses larger text than the other figures because it is read at
@@ -506,11 +497,14 @@ figura_causas_2025 <-
   ggplot(
     distribucion_causa_2025 |>
       mutate(
-        cause = recode(
+        cause = recode_values(
           cause,
-          "Exceso velocidad" = "Exceso de velocidad",
-          "Mal rebasamiento invadir carril" =
+          from = list("Exceso velocidad", "Mal rebasamiento invadir carril"),
+          to = list(
+            "Exceso de velocidad",
             "Mal rebasamiento o invasi\u00f3n de carril"
+          ),
+          default = cause
         )
       ),
     aes(x = siniestros, y = fct_reorder(cause, siniestros))
@@ -537,7 +531,7 @@ figura_causas_2025 <-
     x = "N\u00famero de siniestros",
     y = NULL
   ) +
-  theme_article
+  theme_article()
 
 figura_dias_2025 <-
   ggplot(
@@ -579,7 +573,7 @@ figura_dias_2025 <-
     x = NULL,
     y = "Participaci\u00f3n de los siniestros"
   ) +
-  theme_article +
+  theme_article() +
   theme(
     axis.text.x = element_text(size = 7.5),
     panel.grid.major.y = element_line(
@@ -651,7 +645,7 @@ figura_horas_2025 <-
     x = NULL,
     y = "Fallecidos"
   ) +
-  theme_article +
+  theme_article() +
   theme(
     axis.text.x = element_text(size = 7, colour = "grey20"),
     axis.text.y = element_text(size = 6.5, colour = "grey30"),
@@ -705,7 +699,7 @@ figura_zona_clase_2025 <-
     y = NULL,
     fill = NULL
   ) +
-  theme_article +
+  theme_article() +
   theme(
     legend.position = "top",
     legend.justification = "left",

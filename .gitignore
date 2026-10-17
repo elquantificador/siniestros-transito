@@ -10,5 +10,4 @@
 # Archivos intermedios y productos de renderizado reproducibles.
 /data/intermediate/*
 !/data/intermediate/.gitkeep
-/report/_freeze/
 /report/report.html

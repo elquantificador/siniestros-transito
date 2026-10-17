@@ -18,8 +18,10 @@ library(openxlsx2)
 library(purrr)
 library(readr)
 library(stringr)
-library(tibble)
 library(tidyr)
+
+# Province codes and name variants shared with 02_describe_data.R.
+source("scripts/functions/province_codes.R", encoding = "UTF-8")
 
 history_file <- "data/raw/2025_siniestros_tabulados_ivt.xlsx"
 population_directory <-
@@ -39,37 +41,6 @@ spss_2025_file <- file.path(normalized_inputs_path, "siniestros_2025.sav")
 intermediate_path <- "data/intermediate"
 
 dir.create(intermediate_path, recursive = TRUE, showWarnings = FALSE)
-
-province_codes <- tribble(
-  ~province_code, ~province, ~province_2022, ~population_sheet,
-  "01", "Azuay", "AZUAY", "azuay_n",
-  "02", "Bol\u00edvar", "BOLIVAR", "bolivar_n",
-  "03", "Ca\u00f1ar", "CANAR", "canar_n",
-  "04", "Carchi", "CARCHI", "carchi_n",
-  "05", "Cotopaxi", "COTOPAXI", "cotopaxi_n",
-  "06", "Chimborazo", "CHIMBORAZO", "chimborazo_n",
-  "07", "El Oro", "EL ORO", "el_oro_n",
-  "08", "Esmeraldas", "ESMERALDAS", "esmeraldas_n",
-  "09", "Guayas", "GUAYAS", "guayas_n",
-  "10", "Imbabura", "IMBABURA", "imbabura_n",
-  "11", "Loja", "LOJA", "loja_n",
-  "12", "Los R\u00edos", "LOS RIOS", "los_rios_n",
-  "13", "Manab\u00ed", "MANABI", "manabi_n",
-  "14", "Morona Santiago", "MORONA SANTIAGO", "morona_n",
-  "15", "Napo", "NAPO", "napo_n",
-  "16", "Pastaza", "PASTAZA", "pastaza_n",
-  "17", "Pichincha", "PICHINCHA", "pichincha_n",
-  "18", "Tungurahua", "TUNGURAHUA", "tungurahua_n",
-  "19", "Zamora Chinchipe", "ZAMORA CHINCHIPE", "zamora_n",
-  "20", "Gal\u00e1pagos", "GALAPAGOS", "galapagos_n",
-  "21", "Sucumb\u00edos", "SUCUMBIOS", "sucumbios_n",
-  "22", "Orellana", "ORELLANA", "orellana_n",
-  "23",
-  "Santo Domingo de los Ts\u00e1chilas",
-  "SANTO DOMINGO DE LOS TSACHILAS",
-  "santo_domingo_n",
-  "24", "Santa Elena", "SANTA ELENA", "santa_elena_n"
-)
 
 normalise_text <- function(x) {
   x |>
@@ -118,22 +89,23 @@ siniestros_2025_spss <- read_sav(spss_2025_file)
 
 category_labels <-
   c("ZONA", "CLASE", "CAUSA") |>
-  map_dfr(
+  map(
     \(variable) {
       labels <- attr(siniestros_2025_spss[[variable]], "labels")
 
       tibble(
-        variable = recode(
+        variable = recode_values(
           variable,
-          "ZONA" = "zone",
-          "CLASE" = "class",
-          "CAUSA" = "cause"
+          from = list("ZONA", "CLASE", "CAUSA"),
+          to = list("zone", "class", "cause"),
+          unmatched = "error"
         ),
         source_value = as.character(unname(labels)),
         label = names(labels)
       )
     }
-  )
+  ) |>
+  list_rbind()
 
 category_lookup <-
   bind_rows(
@@ -264,6 +236,9 @@ siniestros_2025 <-
 
 # 2. Prepare provincial history ----
 
+# Sheet 11 holds one column per year from 2016 in column b. The next INEC
+# release adds a column, so extend this vector and the 30- and 720-row
+# checks below together; the checks are meant to fail until that is done.
 history_columns <- c("b", "c", "d", "e", "f", "g", "h", "i", "j", "k")
 
 history_years <-
@@ -455,68 +430,43 @@ siniestros_recientes_codigos <-
     unmatched = c("error", "drop")
   )
 
+# 2022 stores month and weekday names; later years store their numbers. An
+# unknown spelling stops the script rather than becoming a missing value.
 siniestros_con_provincia <-
   bind_rows(siniestros_2022_preparados, siniestros_recientes_codigos) |>
   mutate(
-    month = recode(
+    month = recode_values(
       str_to_upper(mes),
-      "ENERO" = 1L,
-      "FEBRERO" = 2L,
-      "MARZO" = 3L,
-      "ABRIL" = 4L,
-      "MAYO" = 5L,
-      "JUNIO" = 6L,
-      "JULIO" = 7L,
-      "AGOSTO" = 8L,
-      "SEPTIEMBRE" = 9L,
-      "OCTUBRE" = 10L,
-      "NOVIEMBRE" = 11L,
-      "DICIEMBRE" = 12L,
-      "01" = 1L,
-      "02" = 2L,
-      "03" = 3L,
-      "04" = 4L,
-      "05" = 5L,
-      "06" = 6L,
-      "07" = 7L,
-      "08" = 8L,
-      "09" = 9L,
-      "10" = 10L,
-      "11" = 11L,
-      "12" = 12L,
-      "1" = 1L,
-      "2" = 2L,
-      "3" = 3L,
-      "4" = 4L,
-      "5" = 5L,
-      "6" = 6L,
-      "7" = 7L,
-      "8" = 8L,
-      "9" = 9L
+      from = list(
+        c("ENERO", "01", "1"),
+        c("FEBRERO", "02", "2"),
+        c("MARZO", "03", "3"),
+        c("ABRIL", "04", "4"),
+        c("MAYO", "05", "5"),
+        c("JUNIO", "06", "6"),
+        c("JULIO", "07", "7"),
+        c("AGOSTO", "08", "8"),
+        c("SEPTIEMBRE", "09", "9"),
+        c("OCTUBRE", "10"),
+        c("NOVIEMBRE", "11"),
+        c("DICIEMBRE", "12")
+      ),
+      to = as.list(1:12),
+      unmatched = "error"
     ),
-    day = recode(
-      str_to_upper(dia) |>
-        str_replace_all(c(
-          "\\u00c1" = "A",
-          "\\u00c9" = "E",
-          "\\u00cd" = "I",
-          "\\u00d3" = "O",
-          "\\u00da" = "U"
-        )),
-      "LUNES" = 1L,
-      "MARTES" = 2L,
-      "MIERCOLES" = 3L,
-      "JUEVES" = 4L,
-      "VIERNES" = 5L,
-      "SABADO" = 6L,
-      "DOMINGO" = 7L,
-      "1" = 1L,
-      "2" = 2L,
-      "3" = 3L,
-      "4" = 4L,
-      "5" = 5L,
-      "6" = 6L,
-      "7" = 7L
+    day = recode_values(
+      normalise_text(dia),
+      from = list(
+        c("LUNES", "1"),
+        c("MARTES", "2"),
+        c("MIERCOLES", "3"),
+        c("JUEVES", "4"),
+        c("VIERNES", "5"),
+        c("SABADO", "6"),
+        c("DOMINGO", "7")
+      ),
+      to = as.list(1:7),
+      unmatched = "error"
     ),
     record_id = row_number(),
     canton_source = canton,

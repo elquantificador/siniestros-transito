@@ -1,34 +1,16 @@
 ```{r articulo-datos, include=FALSE}
 library(dplyr)
-library(purrr)
 library(readr)
-library(stringr)
 
 tables_path <- "../output/tables"
 figures_path <- "../output/figures"
 
-totales <- read_csv(
-  file.path(tables_path, "totales_nacionales_2016_2025.csv"),
-  show_col_types = FALSE
-)
+# Only the exact figures quoted in the text are read here. The rounded
+# proportions in the prose ("un tercio", "ocho de cada diez") follow the
+# published version and must be checked against output/tables by hand.
+
 tasas <- read_csv(
   file.path(tables_path, "tasas_fallecidos_provinciales_2016_2025.csv"),
-  show_col_types = FALSE
-)
-causas <- read_csv(
-  file.path(tables_path, "distribucion_causas_2025.csv"),
-  show_col_types = FALSE
-)
-dias <- read_csv(
-  file.path(tables_path, "distribucion_dias_2025.csv"),
-  show_col_types = FALSE
-)
-horas <- read_csv(
-  file.path(tables_path, "distribucion_horas_2025.csv"),
-  show_col_types = FALSE
-)
-zona_clase <- read_csv(
-  file.path(tables_path, "distribucion_zona_clase_2025.csv"),
   show_col_types = FALSE
 )
 indicadores <- read_csv(
@@ -40,56 +22,19 @@ gravedad <- read_csv(
   show_col_types = FALSE
 )
 
-# Spanish number formats: 20.346 and 39,3 %.
+# Spanish number formats: 20.346 and 13,0.
 n_fmt <- function(x) {
   format(round(x), big.mark = ".", decimal.mark = ",", trim = TRUE)
 }
 d_fmt <- function(x, digits = 1) {
   format(round(x, digits), nsmall = digits, decimal.mark = ",", trim = TRUE)
 }
-p_fmt <- function(x, digits = 1) {
-  paste0(d_fmt(100 * x, digits), "&nbsp;%")
-}
 
-# Labels are matched with ASCII patterns so the text renders in any locale.
-pick <- function(values, labels, pattern) {
-  hit <- grepl(pattern, labels)
-  if (sum(hit) != 1L) {
-    stop("Expected one label matching ", pattern, call. = FALSE)
-  }
-  values[hit]
-}
-
-anio <- function(year_value) filter(totales, year == year_value)
 indicador <- function(nombre) indicadores$valor[indicadores$indicador == nombre]
-causa <- function(pattern) pick(causas$participacion, causas$cause, pattern)
-dia <- function(numero) dias$participacion[dias$day == numero]
 tasa <- function(posicion) tasas[posicion, ]
-zona <- function(zona_nombre, pattern) {
-  zona_rows <- filter(zona_clase, zone == zona_nombre)
-  pick(zona_rows$participacion_zona, zona_rows$class, pattern)
-}
-
-inicio <- anio(2016)
-fin <- anio(2025)
-recientes <- filter(totales, year >= 2021)
-tasas_bajas <- arrange(tasas, tasa_promedio_anual_100_mil)
-hora_pico <- slice_max(horas, fallecidos, n = 1, with_ties = FALSE)
-
-# Share of the 2016-2025 fall in crashes that came from crashes without victims.
 
 gravedad_inicio <- filter(gravedad, year == 2016)
 gravedad_fin <- filter(gravedad, year == 2025)
-caida_sin_victimas <-
-  (gravedad_inicio$sin_victimas - gravedad_fin$sin_victimas) /
-  (gravedad_inicio$siniestros - gravedad_fin$siniestros)
-
-madrugada_todos <- sum(horas$siniestros[horas$hour <= 6]) /
-  sum(horas$siniestros)
-madrugada_domingo <- indicador("siniestros_domingo_madrugada") /
-  indicador("siniestros_domingo_con_hora")
-causas_principales <- c("^Impericia", "^Exceso velocidad", "^No respeta")
-causas_principales_total <- sum(map_dbl(causas_principales, causa))
 ```
 
 # Una mirada integral a los siniestros de tránsito en Ecuador

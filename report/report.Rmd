@@ -20,23 +20,23 @@ permanece al final, sin cambios en sus cifras ni en sus gráficos.
 
 La fuente actual permite reconstruir la serie de siniestros, fallecidos y
 lesionados desde 2016; las tasas provinciales con las proyecciones de población
-revisadas; y las distribuciones de 2025 por causa, día, hora, zona y clase. No
-permite
-actualizar las secciones de sexo, edad o tipo de vehículo.
+revisadas; la clasificación de los siniestros por gravedad; y las
+distribuciones de 2025 por causa, día, hora, zona y clase. La distribución por
+sexo se toma de la nota técnica del INEC; los microdatos abiertos no permiten
+actualizar las secciones de edad o tipo de vehículo.
 
 ## Flujo de trabajo
 
 Desde la raíz del repositorio, ejecutar:
 
 ```text
-Rscript scripts/00_download_inec_inputs.R
-Rscript scripts/01_prepare_data.R
-Rscript scripts/02_describe_data.R
+Rscript MASTER.R
 ```
 
-Los dos primeros scripts descargan y preparan los archivos. El tercero crea
-las tablas y figuras usadas en esta reproducción. Los datos de 2024 y 2025 son
-provisionales según la publicación de INEC.
+`MASTER.R` descarga los insumos y los límites provinciales, prepara los datos,
+y crea las tablas y figuras usadas en esta reproducción (scripts `00` a `03`
+de `scripts/`). Los datos de 2024 y 2025 son provisionales según la
+publicación de INEC.
 
 ```{r articulo_actualizado, child="articulo_actualizado.Rmd"}
 ```
