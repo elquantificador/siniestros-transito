@@ -8,49 +8,123 @@ repositorios.
 
 - **Título:** Una mirada integral a los siniestros de tránsito en Ecuador
 - **Descripción del repositorio:** Articulo de El Quantificador sobre siniestros de transito.
-- **Autoría:** [COMPLETAR: nombres, igual que en el sitio]
-- **Fecha de publicación:** [COMPLETAR: AAAA-MM-DD]
-- **Artículo publicado:** [COMPLETAR: enlace a elquantificador.org]
-- **Categoría:** [COMPLETAR: Economía, Política, Salud, Educación o Valores y
-  comportamiento]
-- **Edición:** [COMPLETAR: por ejemplo, Julio-Diciembre 2026]
+- **Autoría:** Carolina Espinosa Espinoza (en el sitio aparece como Carolina Espinosa)
+- **Fecha de publicación:** 2026-11-09 (fecha programada en el sitio; aún no se publica)
+- **Artículo publicado:** Aún no está publicado. En el sitio es un borrador (`draft: true`). Cuando se publique, la ruta prevista es <https://elquantificador.org/post/valores/2026-11-09-una-mirada-integral-a-los-siniestros-de-transito-en-ecuador/> (deducida del front matter y de las rutas de otros artículos; no verificada en línea).
+- **Categoría:** Valores y comportamiento
+- **Edición:** Julio-Diciembre 2026
 
 ## Estado
 
-[COMPLETAR: en preparación, en revisión editorial o publicado. Anota qué falta
-para cerrar el artículo.]
+En revisión editorial. El artículo está en el sitio como borrador con fecha
+2026-11-09, y el repositorio es privado. Según el README anterior, las
+proporciones redondeadas de la prosa ("un tercio", "ocho de cada diez") están
+escritas a mano y hay que verificarlas contra las tablas de `output/tables/`
+cada vez que se actualicen los datos.
 
 ## Pregunta y alcance
 
-[COMPLETAR: dos o tres oraciones con la pregunta, el periodo, la cobertura
-geográfica y la unidad de análisis.]
+El artículo pregunta cómo han evolucionado los siniestros de tránsito y sus
+víctimas en el Ecuador, qué provincias tienen las tasas de fallecidos más altas
+y cuáles son las causas y circunstancias más frecuentes. Cubre 2016 a 2025 a
+nivel nacional y provincial, con un detalle mayor para 2025. La unidad de
+análisis es el siniestro registrado (y sus fallecidos y lesionados), con tasas
+de fallecidos por población provincial al 30 de junio de cada año.
 
 ## Requisitos
 
-- R [COMPLETAR: versión, por ejemplo 4.5.x].
-- Paquetes de R: [COMPLETAR: lista en orden alfabético].
+- R: la versión no está documentada en el repositorio (los scripts imprimen
+  `sessionInfo()` al final, pero el resultado no se guarda).
+- Paquetes de R: cowplot, dplyr (1.2.0 o posterior, por `recode_values()`),
+  forcats, ggplot2, ggrepel, haven, janitor, jsonlite, knitr, openxlsx2, png,
+  purrr, ragg, readr, rmarkdown, scales, sf, stringr, tibble, tidyr, zip.
+  `cowplot` y `png` los carga `scripts/utils.R` (gráfico complementario);
+  `knitr` y `rmarkdown` solo se usan para renderizar los reportes. Para revisar
+  el estilo del código se usan además `lintr` y `styler`.
+- Python 3, solo con la biblioteca estándar, para extraer los datos de los ZIP
+  del INEC (`scripts/extract_inec_member.py`); se puede indicar el intérprete
+  con la variable de entorno `INEC_PYTHON`. El paquete `python-docx` solo hace
+  falta para dar estilo al Word con `scripts/format_article_docx.py`.
 
 ## Fuentes de datos
 
+El inventario completo, con una fila por archivo y su enlace oficial, está en
+`documentation/fuentes.csv` y en `data/sources/source_manifest.csv`.
+
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| [COMPLETAR] | [COMPLETAR] | [COMPLETAR] | [COMPLETAR: descarga automática o manual] | `code/cleaning/00_download_fuente.R` |
+| Tabulado de siniestros de tránsito, IV trimestre 2025 (hoja 11, serie nacional y provincial), más resultados y nota técnica | INEC, a partir de los registros de la ANT | 2016-2025 | Descarga automática | `scripts/00_download_inec_inputs.R` |
+| Microdatos abiertos de siniestros, IV trimestre (bases abiertas, bases SPSS con etiquetas, diccionario y sintaxis de tabulación) | INEC | 2022-2025 | Descarga automática | `scripts/00_download_inec_inputs.R` |
+| Anuario de Estadísticas de Transporte (ANET), datos abiertos, y siniestros de tránsito 2021 | INEC | 2016-2021 | Descarga automática | `scripts/00_download_inec_inputs.R` |
+| Estimaciones y proyecciones de población, revisión 2024 (tabulados, boletín y metodología) | INEC | 1990-2035 (se usa 2016-2025) | Descarga automática | `scripts/00_download_inec_inputs.R` |
+| Marco Geoestadístico Nacional 2026, sectores censales (capa `sec_simp`) | INEC | 2026 | Descarga automática desde el servidor ArcGIS REST del INEC | `scripts/00_download_province_boundaries.R` |
+| División Político Administrativa 2020, polígonos provinciales (para Galápagos) | INEC | 2020 | Descarga automática desde el servidor ArcGIS REST del INEC | `scripts/00_download_province_boundaries.R` |
 
-Si alguna fuente no permite descarga automática, explica aquí cómo obtenerla y
-dónde colocarla en `data/raw/`.
+Todas las fuentes se descargan por código a `data/raw/`, que no se versiona.
+Según el INEC, los datos de 2016 a 2020 son definitivos, los de 2021 a 2023
+semidefinitivos y los de 2024 a 2025 provisionales. El sitio oficial de las
+estadísticas es <https://www.ecuadorencifras.gob.ec/>.
 
 ## Salidas
 
-- `outputs/tables/[COMPLETAR].csv`: [COMPLETAR: qué contiene].
-- `outputs/graphs/[COMPLETAR].png`: [COMPLETAR: qué muestra].
-- `article/images/graficoN.png`: copias numeradas según el orden del texto.
+- `data/intermediate/`: bases preparadas por `scripts/01_prepare_data.R`
+  (historia provincial y nacional 2016-2025, siniestros recientes 2022-2025,
+  equivalencias de categorías y población provincial), más las copias de
+  trabajo de los insumos en `normalized_inputs/`. No se versionan.
+- `output/tables/totales_nacionales_2016_2025.csv`,
+  `tasas_fallecidos_provinciales_2016_2025.csv`, `indicadores_2025.csv`,
+  `distribucion_causas_2025.csv`, `distribucion_dias_2025.csv`,
+  `distribucion_horas_2025.csv` y `distribucion_zona_clase_2025.csv`: tablas
+  descriptivas de `scripts/02_describe_data.R`, junto con
+  `tablas_descriptivas_2016_2025.rds`.
+- `output/tables/gravedad_siniestros_2016_2025.csv`: clasificación de los
+  siniestros por gravedad, de `scripts/03_describe_severity.R`.
+- `output/figures/`: figuras en PNG y PDF de totales nacionales, tasas
+  provinciales de fallecidos y distribuciones de causas, días, horas y zona y
+  clase en 2025 (`scripts/02_describe_data.R`), y
+  `siniestros_cambio_2016_2025.png` (gráfico complementario de 4 x 5
+  pulgadas, `scripts/04_companion_chart.R`).
+- `report/articulo_actualizado.Rmd`, `.html` y `.docx`: artículo actualizado;
+  `report/report.Rmd`: reporte que lo presenta junto al borrador original en
+  `report/archive/`.
 
 ## Cómo replicar en este repositorio
 
-Este repositorio conserva sus instrucciones originales en la sección
-"README anterior". Si todavía no tiene `MASTER.R`, sigue esas instrucciones.
-Cuando se migre a la estructura estándar, reemplaza esta sección por los pasos
-de `MASTER.R`.
+Desde la raíz del repositorio, `Rscript MASTER.R` corre cinco scripts en este
+orden, cada uno en su propio entorno, y se detiene si falla una comprobación:
+
+1. `scripts/00_download_inec_inputs.R`: descarga los archivos del INEC a
+   `data/raw/` (necesita Python 3) y crea copias con nombres estables en
+   `data/intermediate/normalized_inputs/`.
+2. `scripts/00_download_province_boundaries.R`: descarga los límites
+   provinciales del INEC a `data/raw/`.
+3. `scripts/01_prepare_data.R`: prepara la serie provincial 2016-2025, los
+   microdatos 2022-2025 y la población provincial en `data/intermediate/`.
+4. `scripts/02_describe_data.R`: escribe las tablas en `output/tables/` y las
+   figuras en `output/figures/`.
+5. `scripts/03_describe_severity.R`: escribe la tabla de gravedad en
+   `output/tables/`.
+
+`MASTER.R` no corre el sexto script que menciona el README anterior. El gráfico
+complementario se genera aparte con `Rscript scripts/04_companion_chart.R`, que
+usa `output/tables/totales_nacionales_2016_2025.csv` y el logo
+`quantificador.png`, y guarda solo el PNG (el README anterior habla de PNG, PDF
+y SVG, pero el script no escribe PDF ni SVG). No hay descargas manuales. Las
+descargas quedan en caché, así que una segunda ejecución repite solo la
+preparación y la descripción.
+
+Para renderizar los documentos, desde la raíz:
+
+- `Rscript -e 'rmarkdown::render("report/report.Rmd")'` presenta el artículo
+  actualizado junto al borrador.
+- `rmarkdown::render("report/articulo_actualizado.Rmd", ...)` en HTML y Word,
+  y luego `python scripts/format_article_docx.py report/articulo_actualizado.docx report/articulo_actualizado.docx`
+  para aplicar el estilo de El Quantificador al Word. Los comandos completos
+  están en el README anterior.
+
+Cuando el INEC publique el tabulado de 2026, la hoja 11 tendrá una columna
+más: hay que ampliar `history_columns` y las comprobaciones de 30 y 720 filas
+en `scripts/01_prepare_data.R`, que están pensadas para fallar en ese caso.
 
 ## README anterior
 
