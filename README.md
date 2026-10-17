@@ -1,135 +1,77 @@
-# Una mirada integral a los siniestros de tránsito en Ecuador
+# Repositorio de replicación de El Quantificador
 
-Este repositorio organiza la reproducción del artículo de Carolina Espinosa
-Espinoza sobre siniestros de tránsito en Ecuador. Mantiene intactos los
-materiales recuperados y separa los insumos, el análisis, las salidas y el
-artículo actualizado.
+Este repositorio reúne los datos, el código y el artículo de una publicación
+de [El Quantificador](https://elquantificador.org/), el blog de análisis
+cuantitativo del Laboratorio de Investigación para el Desarrollo del Ecuador
+(LIDE). Todos los repositorios de artículos de El Quantificador tienen este
+mismo README y esta misma estructura de carpetas.
+
+Los datos propios de cada artículo (título, autoría, fuentes, estado y
+salidas) están en [`documentation/ficha.md`](documentation/ficha.md).
+
+## Cómo replicar
+
+1. Clona el repositorio y abre el archivo `.Rproj` de la raíz con RStudio, o
+   abre una terminal en la raíz del repositorio.
+2. Instala los paquetes de R que figuran en `documentation/ficha.md`.
+3. Corre desde la raíz:
+
+   ```text
+   Rscript MASTER.R
+   ```
+
+`MASTER.R` descarga los insumos a `data/raw/`, los limpia, calcula los
+resultados y escribe tablas y figuras en `outputs/`. También copia las
+figuras numeradas a `article/images/`.
+
+Los repositorios anteriores a 2026 que todavía no tienen `MASTER.R` explican
+cómo replicar en `documentation/ficha.md`.
+
+Para ver el artículo, abre `article/index.Rmd` en RStudio y usa Knit. La
+versión publicada se genera desde el repositorio del sitio con `blogdown`.
+
+## Requisitos
+
+- R y los paquetes listados en `documentation/ficha.md`.
+- Los scripts no instalan paquetes. Si falta alguno, R se detiene en
+  `library()` y te dice cuál es.
+- Para revisar el estilo del código: `lintr` y `styler`
+  (`Rscript code/setup/style_project.R`).
 
 ## Estructura
 
 ```text
-MASTER.R                 Punto de entrada: ejecuta los seis scripts en orden
-report/                  Artículo actualizado, reporte de reproducción y archivo original
-report/archive/          Borrador recuperado (Word y Markdown) y sus imágenes originales
-figures/                 Gráficos recuperados para consulta editorial
-data/raw/                Descargas oficiales sin modificar
-data/sources/            Inventario de fuentes y sus enlaces oficiales
-data/intermediate/       Bases preparadas durante el análisis
-scripts/                 Código reproducible del análisis
-scripts/functions/       Objetos compartidos por más de un script (códigos de provincia)
-output/figures/          Figuras generadas por el código
-output/tables/           Tablas generadas por el código
-report/articulo_actualizado.Rmd  Artículo actualizado en R Markdown
-report/articulo_actualizado.html Artículo actualizado en HTML
-report/articulo_actualizado.docx Artículo actualizado en Word
-report/report.Rmd        Reporte que presenta el artículo actualizado y el borrador
+MASTER.R               Punto de entrada: ejecuta el pipeline en orden
+article/               Artículo listo para copiar al sitio (index.Rmd)
+code/cleaning/         Descarga y limpieza de cada fuente
+code/analysis/         Cálculos, tablas y figuras
+code/functions/        Funciones compartidas por más de un script
+code/setup/            Herramientas fuera del pipeline (estilo y lint)
+data/raw/              Descargas originales, sin modificar (no se versionan)
+data/intermediate/     Bases limpias por fuente (no se versionan)
+data/final/            Bases listas para el análisis (no se versionan)
+documentation/         Ficha del artículo, fuentes, diccionarios y notas
+outputs/graphs/        Figuras generadas por el código
+outputs/tables/        Tablas generadas por el código
 ```
 
-## Material recuperado
+## Datos
 
-- [Borrador en Word](report/archive/Accidentes-de-transito.docx): documento recuperado
-  de la carpeta de artículos de Carolina en Google Drive, preservado sin cambios.
-- [Borrador en Markdown](report/archive/Accidentes-de-transito.md): transcripción
-  editable del Word, con las cinco imágenes originales en `report/archive/media/`.
-- [Referencias visuales del 5 de enero de 2024](figures/reference/): gráficos
-  preliminares compartidos durante la conversación sobre el artículo.
-- [Exportaciones de revisión del 21 de febrero de 2024](figures/review-exports/):
-  capturas de tablas provinciales compartidas durante la revisión editorial.
+Las fuentes de cada artículo están en `documentation/fuentes.csv`, con su
+enlace oficial. Los datos crudos no se versionan: el script de descarga los
+vuelve a obtener. Los datos de terceros conservan los términos de su fuente
+(ver `DATA-NOTICE.md`).
 
-El borrador y los gráficos se conservaron tal como fueron recuperados. No se
-corrigieron ni validaron sus cifras.
+## Publicación en el sitio
 
-## Estado actual
+Copia el contenido de `article/` a `content/post/[categoria]/[slug]/` en el
+repositorio del sitio. Revisa que `authors` coincida con un archivo de
+`content/los-quantificadores/` y que `repository_url` apunte a este
+repositorio.
 
-Para preparar los datos, las tablas y las figuras del artículo, ejecute desde
-la raíz del repositorio:
-
-```text
-Rscript MASTER.R
-```
-
-`MASTER.R` corre estos seis scripts en orden; también se pueden ejecutar uno a uno:
-
-```text
-Rscript scripts/00_download_inec_inputs.R
-Rscript scripts/00_download_province_boundaries.R
-Rscript scripts/01_prepare_data.R
-Rscript scripts/02_describe_data.R
-Rscript scripts/03_describe_severity.R
-Rscript scripts/04_companion_chart.R
-```
-
-El primer script descarga los archivos originales de INEC a `data/raw/`,
-incluidos los anuarios de transporte de 2016 a 2021 que aportan los microdatos
-de esos años. Para evitar que nombres inconsistentes dentro de los ZIP afecten
-al análisis, deja copias de trabajo con nombres estables en
-`data/intermediate/normalized_inputs/`. El segundo script descarga los límites
-provinciales del INEC que usa el mapa. El tercero prepara la serie provincial
-de 2016 a 2025, los microdatos de 2022 a 2025 y las cifras provinciales de
-población. El cuarto escribe las tablas en `output/tables/` y las figuras en
-`output/figures/`. El quinto usa los registros de siniestros de 2016 a 2025
-para escribir la tabla de gravedad en `output/tables/`. El sexto genera un
-gráfico comparativo independiente en PNG, PDF y SVG a partir de la tabla de
-totales nacionales.
-
-Cuando INEC publique el tabulado de 2026, la hoja 11 tendrá una columna más.
-Hay que ampliar `history_columns` y las comprobaciones de 30 y 720 filas en
-`scripts/01_prepare_data.R`, que están pensadas para fallar en ese caso.
-
-### Requisitos
-
-- R con los paquetes dplyr (1.2.0 o posterior, por `recode_values()`),
-  forcats, ggplot2, ggrepel, haven, janitor, jsonlite, openxlsx2, purrr, ragg,
-  readr, scales, sf, stringr, tibble, tidyr y zip. El reporte requiere además
-  knitr y rmarkdown.
-- Python 3, solo con la biblioteca estándar, para extraer los datos de los ZIP
-  de INEC. El descargador busca `python3` y `python` (y `py -3` en Windows);
-  para usar otro intérprete, defina la variable de entorno `INEC_PYTHON` con
-  su ruta completa.
-- El paquete de Python `python-docx`, solo para aplicar el estilo de la casa
-  al Word del artículo con `scripts/format_article_docx.py` (ver abajo).
-- Para revisar el estilo del código: los paquetes de R `lintr` y `styler`,
-  con la configuración de `.lintr` y `scripts/style_project.R`.
-
-Las bases indican el estado publicado por INEC: 2016 a 2020 son definitivos,
-2021 a 2023 semidefinitivos y 2024 a 2025 provisionales.
-
-## Artículo actualizado
-
-[`report/articulo_actualizado.Rmd`](report/articulo_actualizado.Rmd) es la
-versión del artículo de Carolina con los datos del INEC de 2016 a 2025, tal
-como se publicó en El Quantificador. Las cifras exactas (totales de 2025, tasas
-de fallecidos) se leen de las tablas en `output/tables/` y se actualizan al
-volver a ejecutar los scripts. Las proporciones redondeadas de la prosa ("un
-tercio", "ocho de cada diez") están escritas a mano, como en la versión
-publicada; al actualizar los datos hay que verificarlas contra las tablas.
-Para ver el artículo junto con el borrador original, renderice el reporte
-desde la raíz del repositorio:
-
-```text
-Rscript -e 'rmarkdown::render("report/report.Rmd")'
-```
-
-Para renderizar el artículo actualizado por separado en HTML y Word:
-
-```text
-Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "html_document", output_options = list(pandoc_args = c("--metadata", "title=Una mirada integral a los siniestros de tránsito en Ecuador")))'
-Rscript -e 'rmarkdown::render("report/articulo_actualizado.Rmd", output_format = "word_document")'
-python scripts/format_article_docx.py report/articulo_actualizado.docx report/articulo_actualizado.docx
-```
-
-El tercer comando aplica al Word la tipografía, los márgenes y los estilos de
-pie de gráfico de El Quantificador; `rmarkdown` por sí solo produce un Word
-con el estilo por defecto de Pandoc.
-
-Los archivos `report/articulo_actualizado.html` y `.docx` se versionan como
-entregables editoriales. Cada nueva versión suma unos 3 MB al historial de
-Git, así que conviene renderizarlos solo cuando cambie el contenido.
-
-El borrador recuperado se conserva sin cambios como referencia editorial. La
-versión actualizada no incluye las secciones de sexo, edad y tipo de vehículo,
-porque los datos abiertos del INEC no contienen esas variables.
-
+Si un gráfico del artículo se publica también en redes o en Visualizaciones,
+se rehace en `graficos-el-quantificador` a partir de una tabla de
+`data/final/` o `outputs/tables/`, con su propia fila en el catálogo.
 
 ## Licencias y cómo citar
 
@@ -142,4 +84,5 @@ porque los datos abiertos del INEC no contienen esas variables.
 Las cifras y resultados pueden citarse libremente. Menciona a los autores y a
 El Quantificador (LIDE) y enlaza la publicación original. Los usos comerciales
 de gráficos, tablas o texto requieren autorización previa:
-elquantificador@laboratoriolide.org. Ver también `CITATION.cff`.
+elquantificador@laboratoriolide.org. Ver también `CITATION.cff` y
+`CONTRIBUTING.md`.
