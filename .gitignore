@@ -1,13 +1,25 @@
-.Rproj.user
+# RStudio y R
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+Rplots.pdf
 
-# Insumos descargados desde fuentes oficiales; se documentan, pero no se versionan.
-/data/raw/*
-!/data/raw/.gitkeep
+# Datos: se regeneran con MASTER.R y se documentan en documentation/
+data/raw/*
+data/intermediate/*
+data/final/*
+!data/raw/README.md
+!data/intermediate/README.md
+!data/final/README.md
 
-# Archivos intermedios y productos de renderizado reproducibles.
-/data/intermediate/*
-!/data/intermediate/.gitkeep
-/report/report.html
+# Renders del artículo: se regeneran desde article/index.Rmd
+article/index.html
+article/*_files/
+
+# Render del reporte archivado
+documentation/archive/report/report.html
+
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/

@@ -3,4 +3,4 @@ linters: linters_with_defaults(
     indentation_linter(indent = 2L)
   )
 encoding: "UTF-8"
-exclusions: list("data", "report/archive", "report/articulo_actualizado.Rmd", "report/report.Rmd")
+exclusions: list("data", "article", "documentation/archive")
