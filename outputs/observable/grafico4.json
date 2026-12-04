@@ -1,0 +1,97 @@
+{
+  "id": "siniestros-transito-grafico4",
+  "kind": "bar",
+  "config": {
+    "x": "dia_semana",
+    "y": "participacion_pct",
+    "y_label": "Participación de los siniestros",
+    "y_format": "percent_points",
+    "y_ticks": [0, 5, 10, 15, 20],
+    "label": "etiqueta",
+    "label_line_anchor": "bottom",
+    "label_compact": "participacion_texto",
+    "reference_y": 14.2857,
+    "palette": {
+      "Lunes": "#146C94",
+      "Martes": "#146C94",
+      "Miércoles": "#146C94",
+      "Jueves": "#146C94",
+      "Viernes": "#146C94",
+      "Sábado": "#D96C2C",
+      "Domingo": "#D96C2C"
+    },
+    "tip_fields": [
+      {
+        "field": "dia_semana",
+        "label": "Día"
+      },
+      {
+        "field": "participacion_texto",
+        "label": "Participación"
+      },
+      {
+        "field": "siniestros_texto",
+        "label": "Siniestros"
+      }
+    ]
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "dia_semana": "Lunes",
+      "participacion_pct": 12.04,
+      "siniestros": 2450,
+      "etiqueta": "12,0 %\n2.450",
+      "participacion_texto": "12,0 %",
+      "siniestros_texto": "2.450"
+    },
+    {
+      "dia_semana": "Martes",
+      "participacion_pct": 11.43,
+      "siniestros": 2326,
+      "etiqueta": "11,4 %\n2.326",
+      "participacion_texto": "11,4 %",
+      "siniestros_texto": "2.326"
+    },
+    {
+      "dia_semana": "Miércoles",
+      "participacion_pct": 12.14,
+      "siniestros": 2469,
+      "etiqueta": "12,1 %\n2.469",
+      "participacion_texto": "12,1 %",
+      "siniestros_texto": "2.469"
+    },
+    {
+      "dia_semana": "Jueves",
+      "participacion_pct": 12.75,
+      "siniestros": 2594,
+      "etiqueta": "12,7 %\n2.594",
+      "participacion_texto": "12,7 %",
+      "siniestros_texto": "2.594"
+    },
+    {
+      "dia_semana": "Viernes",
+      "participacion_pct": 14.39,
+      "siniestros": 2927,
+      "etiqueta": "14,4 %\n2.927",
+      "participacion_texto": "14,4 %",
+      "siniestros_texto": "2.927"
+    },
+    {
+      "dia_semana": "Sábado",
+      "participacion_pct": 18.16,
+      "siniestros": 3695,
+      "etiqueta": "18,2 %\n3.695",
+      "participacion_texto": "18,2 %",
+      "siniestros_texto": "3.695"
+    },
+    {
+      "dia_semana": "Domingo",
+      "participacion_pct": 19.09,
+      "siniestros": 3885,
+      "etiqueta": "19,1 %\n3.885",
+      "participacion_texto": "19,1 %",
+      "siniestros_texto": "3.885"
+    }
+  ]
+}
