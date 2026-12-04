@@ -1,0 +1,212 @@
+{
+  "id": "siniestros-transito-grafico5",
+  "kind": "polar-bar",
+  "config": {
+    "angle": "hora",
+    "value": "fallecidos",
+    "color": "color",
+    "steps": 24,
+    "labels": [0, 3, 6, 9, 12, 15, 18, 21],
+    "label_format": "hour",
+    "rings": [50, 100],
+    "ring_unit": "fallecidos",
+    "center_label": "Pico\n19:00",
+    "center_color": "#D96C2C",
+    "tip_lines": ["{franja}", "Fallecidos: {fallecidos_texto}", "Del total con hora registrada: {participacion_texto}"]
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "hora": 0,
+      "franja": "00:00 a 00:59",
+      "fallecidos": 89,
+      "fallecidos_texto": "89",
+      "participacion_texto": "4,3 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 1,
+      "franja": "01:00 a 01:59",
+      "fallecidos": 79,
+      "fallecidos_texto": "79",
+      "participacion_texto": "3,8 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 2,
+      "franja": "02:00 a 02:59",
+      "fallecidos": 87,
+      "fallecidos_texto": "87",
+      "participacion_texto": "4,2 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 3,
+      "franja": "03:00 a 03:59",
+      "fallecidos": 72,
+      "fallecidos_texto": "72",
+      "participacion_texto": "3,5 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 4,
+      "franja": "04:00 a 04:59",
+      "fallecidos": 92,
+      "fallecidos_texto": "92",
+      "participacion_texto": "4,5 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 5,
+      "franja": "05:00 a 05:59",
+      "fallecidos": 109,
+      "fallecidos_texto": "109",
+      "participacion_texto": "5,3 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 6,
+      "franja": "06:00 a 06:59",
+      "fallecidos": 129,
+      "fallecidos_texto": "129",
+      "participacion_texto": "6,3 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 7,
+      "franja": "07:00 a 07:59",
+      "fallecidos": 82,
+      "fallecidos_texto": "82",
+      "participacion_texto": "4,0 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 8,
+      "franja": "08:00 a 08:59",
+      "fallecidos": 69,
+      "fallecidos_texto": "69",
+      "participacion_texto": "3,3 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 9,
+      "franja": "09:00 a 09:59",
+      "fallecidos": 56,
+      "fallecidos_texto": "56",
+      "participacion_texto": "2,7 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 10,
+      "franja": "10:00 a 10:59",
+      "fallecidos": 42,
+      "fallecidos_texto": "42",
+      "participacion_texto": "2,0 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 11,
+      "franja": "11:00 a 11:59",
+      "fallecidos": 64,
+      "fallecidos_texto": "64",
+      "participacion_texto": "3,1 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 12,
+      "franja": "12:00 a 12:59",
+      "fallecidos": 62,
+      "fallecidos_texto": "62",
+      "participacion_texto": "3,0 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 13,
+      "franja": "13:00 a 13:59",
+      "fallecidos": 81,
+      "fallecidos_texto": "81",
+      "participacion_texto": "3,9 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 14,
+      "franja": "14:00 a 14:59",
+      "fallecidos": 62,
+      "fallecidos_texto": "62",
+      "participacion_texto": "3,0 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 15,
+      "franja": "15:00 a 15:59",
+      "fallecidos": 54,
+      "fallecidos_texto": "54",
+      "participacion_texto": "2,6 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 16,
+      "franja": "16:00 a 16:59",
+      "fallecidos": 73,
+      "fallecidos_texto": "73",
+      "participacion_texto": "3,5 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 17,
+      "franja": "17:00 a 17:59",
+      "fallecidos": 85,
+      "fallecidos_texto": "85",
+      "participacion_texto": "4,1 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 18,
+      "franja": "18:00 a 18:59",
+      "fallecidos": 87,
+      "fallecidos_texto": "87",
+      "participacion_texto": "4,2 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 19,
+      "franja": "19:00 a 19:59",
+      "fallecidos": 140,
+      "fallecidos_texto": "140",
+      "participacion_texto": "6,8 %",
+      "color": "#D96C2C"
+    },
+    {
+      "hora": 20,
+      "franja": "20:00 a 20:59",
+      "fallecidos": 123,
+      "fallecidos_texto": "123",
+      "participacion_texto": "6,0 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 21,
+      "franja": "21:00 a 21:59",
+      "fallecidos": 101,
+      "fallecidos_texto": "101",
+      "participacion_texto": "4,9 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 22,
+      "franja": "22:00 a 22:59",
+      "fallecidos": 120,
+      "fallecidos_texto": "120",
+      "participacion_texto": "5,8 %",
+      "color": "#146C94"
+    },
+    {
+      "hora": 23,
+      "franja": "23:00 a 23:59",
+      "fallecidos": 102,
+      "fallecidos_texto": "102",
+      "participacion_texto": "5,0 %",
+      "color": "#146C94"
+    }
+  ]
+}
