@@ -6,16 +6,17 @@
 #   de las tablas que escribe 01_describe_data.R y el mapa repite sus pasos
 #   de geometría (provincias del MGN 2026, Galápagos de la DPA 2020 movida
 #   junto al continente y la zona no delimitada en gris). El Gráfico 5, la
-#   rosa de fallecidos por hora, se queda como imagen y no tiene JSON.
+#   rosa de fallecidos por hora, se dibuja con barras radiales.
 # Inputs:  outputs/tables/totales_nacionales_2016_2025.csv
 #          outputs/tables/tasas_fallecidos_provinciales_2016_2025.csv
 #          outputs/tables/distribucion_causas_2025.csv
 #          outputs/tables/distribucion_dias_2025.csv
+#          outputs/tables/distribucion_horas_2025.csv
 #          outputs/tables/distribucion_zona_clase_2025.csv
 #          data/raw/mgn_2026_sectores/*.geojson
 #          data/raw/limites_provinciales_dpa_2020.geojson
 # Outputs: outputs/observable/grafico1.json, grafico2.json, grafico3.json,
-#          grafico4.json y grafico6.json
+#          grafico4.json, grafico5.json y grafico6.json
 # ============================================================
 
 # 0. Setup ----
@@ -76,6 +77,10 @@ causas <- read_csv(
 )
 dias <- read_csv(
   file.path(tables_path, "distribucion_dias_2025.csv"),
+  show_col_types = FALSE
+)
+horas <- read_csv(
+  file.path(tables_path, "distribucion_horas_2025.csv"),
   show_col_types = FALSE
 )
 zona_clase <- read_csv(
@@ -407,7 +412,62 @@ grafico4_json <- list(
   data = grafico4_data
 )
 
-# 6. Gráfico 6: siniestros por zona y clase ----
+# 6. Gráfico 5: fallecidos por hora ----
+
+# Una cuña por hora, desde las 00:00 arriba y en sentido horario, como el
+# coord_polar() de 01_describe_data.R. La hora con más fallecidos va en
+# naranja y su hora se escribe al centro. Los anillos repiten los cortes
+# de pretty() del gráfico de R.
+
+hora_pico <- slice_max(horas, fallecidos, n = 1, with_ties = FALSE)
+
+radial_breaks <- pretty(c(0, max(horas$fallecidos)), n = 4)
+radial_breaks <- radial_breaks[
+  radial_breaks > 0 & radial_breaks <= max(horas$fallecidos)
+]
+
+grafico5_data <-
+  horas |>
+  arrange(hour) |>
+  transmute(
+    hora = hour,
+    franja = str_c(
+      str_pad(hour, 2, pad = "0"), ":00 a ",
+      str_pad(hour, 2, pad = "0"), ":59"
+    ),
+    fallecidos,
+    fallecidos_texto = count_label(fallecidos),
+    participacion_texto = pct_label(participacion_fallecidos),
+    color = if_else(hour == hora_pico$hour, "#D96C2C", "#146C94")
+  )
+
+grafico5_json <- list(
+  id = "siniestros-transito-grafico5",
+  kind = "polar-bar",
+  config = list(
+    angle = "hora",
+    value = "fallecidos",
+    color = "color",
+    steps = 24,
+    labels = seq(0, 21, by = 3),
+    label_format = "hour",
+    rings = radial_breaks,
+    ring_unit = "fallecidos",
+    center_label = str_c(
+      "Pico\n", str_pad(hora_pico$hour, 2, pad = "0"), ":00"
+    ),
+    center_color = "#D96C2C",
+    tip_lines = c(
+      "{franja}",
+      "Fallecidos: {fallecidos_texto}",
+      "Del total con hora registrada: {participacion_texto}"
+    )
+  ),
+  source_script = script_path,
+  data = grafico5_data
+)
+
+# 7. Gráfico 6: siniestros por zona y clase ----
 
 orden_clases <-
   zona_clase |>
@@ -455,13 +515,14 @@ grafico6_json <- list(
   data = grafico6_data
 )
 
-# 7. Write outputs ----
+# 8. Write outputs ----
 
 charts <- list(
   grafico1 = grafico1_json,
   grafico2 = grafico2_json,
   grafico3 = grafico3_json,
   grafico4 = grafico4_json,
+  grafico5 = grafico5_json,
   grafico6 = grafico6_json
 )
 
