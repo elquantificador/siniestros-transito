@@ -8,6 +8,7 @@ Todo lo que produce el código.
 
 - `graphs/` y `tables/`: figuras y tablas del análisis.
 - `pdf/`: PDF del artículo publicado (ver `pdf/README.md`).
+- `observable/`: un JSON por gráfico interactivo del artículo en elquantificador.org.
 
 ## Convención de nombres
 

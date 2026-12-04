@@ -19,7 +19,8 @@ pipeline_scripts <- c(
   "code/cleaning/02_prepare_data.R",
   "code/analysis/01_describe_data.R",
   "code/analysis/02_describe_severity.R",
-  "code/analysis/03_plot_companion_chart.R"
+  "code/analysis/03_plot_companion_chart.R",
+  "code/analysis/04_export_observable_json.R"
 )
 
 # 1. Run the pipeline ----

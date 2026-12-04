@@ -1,0 +1,158 @@
+{
+  "id": "siniestros-transito-grafico6",
+  "kind": "horizontal-bar",
+  "config": {
+    "category": "clase",
+    "series": "zona",
+    "category_order": ["Choques", "Pérdida de pista", "Atropellos", "Estrellamientos", "Otras clases", "Rozamientos", "Caída de pasajeros", "Volcamientos"],
+    "series_order": ["Urbana", "Rural"],
+    "dodge": true,
+    "value": "participacion_pct",
+    "value_format": "percent_points",
+    "label": "etiqueta",
+    "label_offset": 0.6,
+    "x_label": "Participación de la zona",
+    "x_domain": [0, 55],
+    "x_ticks": [0, 10, 20, 30, 40, 50],
+    "x_ticks_compact": [0, 25, 50],
+    "margin_left": 150,
+    "palette": {
+      "Rural": "#9FC4DC",
+      "Urbana": "#2D6A9F"
+    },
+    "tip_fields": [
+      {
+        "field": "clase",
+        "label": "Clase"
+      },
+      {
+        "field": "zona",
+        "label": "Zona"
+      },
+      {
+        "field": "etiqueta",
+        "label": "Participación en su zona"
+      },
+      {
+        "field": "siniestros",
+        "label": "Siniestros",
+        "format": "number"
+      }
+    ]
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "clase": "Choques",
+      "zona": "Rural",
+      "participacion_pct": 44.5,
+      "etiqueta": "44,5 %",
+      "siniestros": 3162
+    },
+    {
+      "clase": "Pérdida de pista",
+      "zona": "Rural",
+      "participacion_pct": 20.76,
+      "etiqueta": "20,8 %",
+      "siniestros": 1475
+    },
+    {
+      "clase": "Atropellos",
+      "zona": "Rural",
+      "participacion_pct": 11.22,
+      "etiqueta": "11,2 %",
+      "siniestros": 797
+    },
+    {
+      "clase": "Estrellamientos",
+      "zona": "Rural",
+      "participacion_pct": 10.44,
+      "etiqueta": "10,4 %",
+      "siniestros": 742
+    },
+    {
+      "clase": "Otras clases",
+      "zona": "Rural",
+      "participacion_pct": 3.8,
+      "etiqueta": "3,8 %",
+      "siniestros": 270
+    },
+    {
+      "clase": "Rozamientos",
+      "zona": "Rural",
+      "participacion_pct": 3.8,
+      "etiqueta": "3,8 %",
+      "siniestros": 270
+    },
+    {
+      "clase": "Caída de pasajeros",
+      "zona": "Rural",
+      "participacion_pct": 3.25,
+      "etiqueta": "3,3 %",
+      "siniestros": 231
+    },
+    {
+      "clase": "Volcamientos",
+      "zona": "Rural",
+      "participacion_pct": 2.24,
+      "etiqueta": "2,2 %",
+      "siniestros": 159
+    },
+    {
+      "clase": "Choques",
+      "zona": "Urbana",
+      "participacion_pct": 47.32,
+      "etiqueta": "47,3 %",
+      "siniestros": 6265
+    },
+    {
+      "clase": "Atropellos",
+      "zona": "Urbana",
+      "participacion_pct": 14.95,
+      "etiqueta": "14,9 %",
+      "siniestros": 1979
+    },
+    {
+      "clase": "Pérdida de pista",
+      "zona": "Urbana",
+      "participacion_pct": 13.32,
+      "etiqueta": "13,3 %",
+      "siniestros": 1763
+    },
+    {
+      "clase": "Estrellamientos",
+      "zona": "Urbana",
+      "participacion_pct": 12.78,
+      "etiqueta": "12,8 %",
+      "siniestros": 1692
+    },
+    {
+      "clase": "Otras clases",
+      "zona": "Urbana",
+      "participacion_pct": 4.93,
+      "etiqueta": "4,9 %",
+      "siniestros": 653
+    },
+    {
+      "clase": "Rozamientos",
+      "zona": "Urbana",
+      "participacion_pct": 3.73,
+      "etiqueta": "3,7 %",
+      "siniestros": 494
+    },
+    {
+      "clase": "Caída de pasajeros",
+      "zona": "Urbana",
+      "participacion_pct": 1.78,
+      "etiqueta": "1,8 %",
+      "siniestros": 236
+    },
+    {
+      "clase": "Volcamientos",
+      "zona": "Urbana",
+      "participacion_pct": 1.19,
+      "etiqueta": "1,2 %",
+      "siniestros": 158
+    }
+  ]
+}

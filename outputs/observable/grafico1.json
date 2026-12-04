@@ -1,0 +1,210 @@
+{
+  "id": "siniestros-transito-grafico1",
+  "kind": "line",
+  "config": {
+    "x": "year",
+    "y": "indice_2016",
+    "series": "indicador",
+    "x_format": "year",
+    "x_ticks": [2016, 2018, 2020, 2022, 2025],
+    "x_ticks_compact": [2016, 2020, 2025],
+    "y_label": "Índice (2016 = 100)",
+    "y_domain": [50, 130],
+    "y_ticks": [50, 60, 70, 80, 90, 100, 110, 120, 130],
+    "reference_y": 100,
+    "reference_dashed": true,
+    "show_points": true,
+    "palette": {
+      "Siniestros": "#2D6A9F",
+      "Fallecidos": "#C83C3C",
+      "Lesionados": "#6FA6D3"
+    },
+    "line_dashes": {
+      "Fallecidos": "6,4",
+      "Lesionados": "1.5,4"
+    }
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "year": 2016,
+      "indicador": "Siniestros",
+      "indice_2016": 100,
+      "total": 30269
+    },
+    {
+      "year": 2017,
+      "indicador": "Siniestros",
+      "indice_2016": 95.7,
+      "total": 28967
+    },
+    {
+      "year": 2018,
+      "indicador": "Siniestros",
+      "indice_2016": 84.34,
+      "total": 25530
+    },
+    {
+      "year": 2019,
+      "indicador": "Siniestros",
+      "indice_2016": 81.25,
+      "total": 24595
+    },
+    {
+      "year": 2020,
+      "indicador": "Siniestros",
+      "indice_2016": 56.07,
+      "total": 16972
+    },
+    {
+      "year": 2021,
+      "indicador": "Siniestros",
+      "indice_2016": 70.54,
+      "total": 21352
+    },
+    {
+      "year": 2022,
+      "indicador": "Siniestros",
+      "indice_2016": 71.82,
+      "total": 21739
+    },
+    {
+      "year": 2023,
+      "indicador": "Siniestros",
+      "indice_2016": 69.36,
+      "total": 20994
+    },
+    {
+      "year": 2024,
+      "indicador": "Siniestros",
+      "indice_2016": 70.1,
+      "total": 21220
+    },
+    {
+      "year": 2025,
+      "indicador": "Siniestros",
+      "indice_2016": 67.22,
+      "total": 20346
+    },
+    {
+      "year": 2016,
+      "indicador": "Fallecidos",
+      "indice_2016": 100,
+      "total": 1967
+    },
+    {
+      "year": 2017,
+      "indicador": "Fallecidos",
+      "indice_2016": 109.46,
+      "total": 2153
+    },
+    {
+      "year": 2018,
+      "indicador": "Fallecidos",
+      "indice_2016": 109.35,
+      "total": 2151
+    },
+    {
+      "year": 2019,
+      "indicador": "Fallecidos",
+      "indice_2016": 110.83,
+      "total": 2180
+    },
+    {
+      "year": 2020,
+      "indicador": "Fallecidos",
+      "indice_2016": 80.88,
+      "total": 1591
+    },
+    {
+      "year": 2021,
+      "indicador": "Fallecidos",
+      "indice_2016": 108.34,
+      "total": 2131
+    },
+    {
+      "year": 2022,
+      "indicador": "Fallecidos",
+      "indice_2016": 111.95,
+      "total": 2202
+    },
+    {
+      "year": 2023,
+      "indicador": "Fallecidos",
+      "indice_2016": 120.64,
+      "total": 2373
+    },
+    {
+      "year": 2024,
+      "indicador": "Fallecidos",
+      "indice_2016": 117.03,
+      "total": 2302
+    },
+    {
+      "year": 2025,
+      "indicador": "Fallecidos",
+      "indice_2016": 119.67,
+      "total": 2354
+    },
+    {
+      "year": 2016,
+      "indicador": "Lesionados",
+      "indice_2016": 100,
+      "total": 21458
+    },
+    {
+      "year": 2017,
+      "indicador": "Lesionados",
+      "indice_2016": 102.61,
+      "total": 22018
+    },
+    {
+      "year": 2018,
+      "indicador": "Lesionados",
+      "indice_2016": 92.54,
+      "total": 19858
+    },
+    {
+      "year": 2019,
+      "indicador": "Lesionados",
+      "indice_2016": 93.2,
+      "total": 19999
+    },
+    {
+      "year": 2020,
+      "indicador": "Lesionados",
+      "indice_2016": 61.04,
+      "total": 13099
+    },
+    {
+      "year": 2021,
+      "indicador": "Lesionados",
+      "indice_2016": 81.7,
+      "total": 17532
+    },
+    {
+      "year": 2022,
+      "indicador": "Lesionados",
+      "indice_2016": 88.57,
+      "total": 19006
+    },
+    {
+      "year": 2023,
+      "indicador": "Lesionados",
+      "indice_2016": 86.7,
+      "total": 18605
+    },
+    {
+      "year": 2024,
+      "indicador": "Lesionados",
+      "indice_2016": 85.34,
+      "total": 18312
+    },
+    {
+      "year": 2025,
+      "indicador": "Lesionados",
+      "indice_2016": 83.57,
+      "total": 17932
+    }
+  ]
+}

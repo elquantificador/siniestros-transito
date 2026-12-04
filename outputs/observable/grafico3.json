@@ -1,0 +1,115 @@
+{
+  "id": "siniestros-transito-grafico3",
+  "kind": "horizontal-bar",
+  "config": {
+    "category": "causa",
+    "series": "serie",
+    "category_order": ["Impericia e imprudencia del conductor", "Exceso de velocidad", "No respeta las señales de tránsito", "Embriaguez o droga", "Mal rebasamiento o invasión de carril", "Imprudencia del peatón", "Factores climáticos", "Otras causas", "Daños mecánicos", "Mal estado de la vía"],
+    "value": "siniestros",
+    "label": "etiqueta",
+    "label_offset": 120,
+    "x_label": "Número de siniestros",
+    "x_ticks": [0, 2000, 4000, 6000, 8000],
+    "x_ticks_compact": [0, 4000, 8000],
+    "x_domain": [0, 9300],
+    "margin_left": 260,
+    "category_mobile_labels": {
+      "Impericia e imprudencia del conductor": "Impericia e imprudencia",
+      "Mal rebasamiento o invasión de carril": "Mal rebasamiento"
+    },
+    "height": 520,
+    "hide_legend": true,
+    "palette": {
+      "Siniestros": "#6FA6D3"
+    },
+    "tip_pointer": "y",
+    "tip_fields": [
+      {
+        "field": "causa",
+        "label": "Causa"
+      },
+      {
+        "field": "siniestros",
+        "label": "Siniestros",
+        "format": "number"
+      },
+      {
+        "field": "etiqueta",
+        "label": "Participación"
+      }
+    ]
+  },
+  "source_script": "code/analysis/04_export_observable_json.R",
+  "data": [
+    {
+      "causa": "Impericia e imprudencia del conductor",
+      "serie": "Siniestros",
+      "siniestros": 7999,
+      "participacion_pct": 39.31,
+      "etiqueta": "39,3 %"
+    },
+    {
+      "causa": "Exceso de velocidad",
+      "serie": "Siniestros",
+      "siniestros": 4810,
+      "participacion_pct": 23.64,
+      "etiqueta": "23,6 %"
+    },
+    {
+      "causa": "No respeta las señales de tránsito",
+      "serie": "Siniestros",
+      "siniestros": 3506,
+      "participacion_pct": 17.23,
+      "etiqueta": "17,2 %"
+    },
+    {
+      "causa": "Embriaguez o droga",
+      "serie": "Siniestros",
+      "siniestros": 1143,
+      "participacion_pct": 5.62,
+      "etiqueta": "5,6 %"
+    },
+    {
+      "causa": "Mal rebasamiento o invasión de carril",
+      "serie": "Siniestros",
+      "siniestros": 859,
+      "participacion_pct": 4.22,
+      "etiqueta": "4,2 %"
+    },
+    {
+      "causa": "Imprudencia del peatón",
+      "serie": "Siniestros",
+      "siniestros": 807,
+      "participacion_pct": 3.97,
+      "etiqueta": "4,0 %"
+    },
+    {
+      "causa": "Factores climáticos",
+      "serie": "Siniestros",
+      "siniestros": 477,
+      "participacion_pct": 2.34,
+      "etiqueta": "2,3 %"
+    },
+    {
+      "causa": "Otras causas",
+      "serie": "Siniestros",
+      "siniestros": 335,
+      "participacion_pct": 1.65,
+      "etiqueta": "1,6 %"
+    },
+    {
+      "causa": "Daños mecánicos",
+      "serie": "Siniestros",
+      "siniestros": 205,
+      "participacion_pct": 1.01,
+      "etiqueta": "1,0 %"
+    },
+    {
+      "causa": "Mal estado de la vía",
+      "serie": "Siniestros",
+      "siniestros": 205,
+      "participacion_pct": 1.01,
+      "etiqueta": "1,0 %"
+    }
+  ]
+}
